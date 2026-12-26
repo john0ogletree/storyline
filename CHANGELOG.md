@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-26
 
+### 17:15 ET
+
+- Keep the editor and the preview in two columns on phones, with the editor on the left and the preview on the right as on desktop, and keep the field pairs and the download buttons in two columns. Load `kernel.css?v=11` and bump the cache to `storyline-v16`. Update the README.
+
 ### 16:25 ET
 
 - Redesign the studio around the preview. One paper-and-ink look replaces the mixed dark and cream panels, and a light tint of the canvas theme colours the page. The stage is a soft rounded phone frame with a small `4:5` badge and a handle on the bottom edge of the box: drag the edge down for Feed or up for Story, or tap it. A compact Story and Feed 4:5 switch, a Grid button (rule-of-thirds grid) and a Zoom 2× button sit under the frame.
