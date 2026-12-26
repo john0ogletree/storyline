@@ -51,6 +51,16 @@
     remembrance: { name: "Remembrance", bg: "#1b1d2a", ink: "#f3f1ec", accent: "#e6c07b", dark: true }
   };
 
+  // A light tint of the chosen canvas theme colours the page around it.
+  const THEME_TINTS = {
+    night: [11, 13, 12],
+    paper: [243, 246, 240],
+    moss: [44, 107, 79],
+    sun: [247, 215, 116],
+    plum: [42, 29, 61],
+    remembrance: [27, 29, 42]
+  };
+
   const TEXTURES = {
     clean: "Clean",
     glow: "Soft glow",
@@ -183,6 +193,9 @@
   };
   let showGuide = true;
   let previewMode = "story";
+  let showGrid = false;
+  let zoomed = false;
+  let activeTab = "words";
   let savedLook = null;
   let shelf = [];
   // The picture for this post. It stays in this browser only and is not kept
@@ -232,6 +245,13 @@
   const platformsEl = document.getElementById("platforms");
   const handleToggle = document.getElementById("handlesToggle");
   const handleFields = document.getElementById("handleFields");
+  const gridToggle = document.getElementById("gridToggle");
+  const zoomToggle = document.getElementById("zoomToggle");
+  const gridOverlay = document.getElementById("gridOverlay");
+  const safeHandle = document.getElementById("safeHandle");
+  const starterOverlay = document.getElementById("starterOverlay");
+  const tabsEl = document.querySelector(".editor-tabs");
+  const shelfChips = document.getElementById("shelfChips");
   const handleInputs = {};
 
   // Each platform button holds the vector path that the canvas draws.
@@ -350,6 +370,7 @@
   // picture fills the frame behind the words and never leaves this browser.
   const pictureControl = document.createElement("div");
   pictureControl.className = "control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0";
+  pictureControl.dataset.panel = "words";
   const pictureHead = document.createElement("div");
   pictureHead.className = "control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
   const pictureLabel = document.createElement("span");
@@ -395,6 +416,7 @@
   // and is saved for next time.
   const watermarkControl = document.createElement("div");
   watermarkControl.className = "control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0";
+  watermarkControl.dataset.panel = "look";
   const watermarkHead = document.createElement("div");
   watermarkHead.className = "control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
   const watermarkLabel = document.createElement("span");
@@ -991,6 +1013,13 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     g.restore();
   }
 
+  // Tint the page with the canvas theme, so the tool feels part of the look.
+  function applyThemeTint() {
+    const rgb = THEME_TINTS[state.theme] || THEME_TINTS.night;
+    document.body.style.setProperty("--tint-a", "rgba(" + rgb[0] + ", " + rgb[1] + ", " + rgb[2] + ", 0.18)");
+    document.body.style.setProperty("--tint-b", "rgba(" + rgb[0] + ", " + rgb[1] + ", " + rgb[2] + ", 0.05)");
+  }
+
   function syncControls() {
     for (const btn of editorEl.querySelectorAll("button[data-set]")) {
       if (btn.dataset.set === "platform") {
@@ -1008,9 +1037,15 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       : state.platforms.length + " icons";
     guideToggle.checked = showGuide;
     const feedPreview = previewMode === "feed";
-    guideEl.hidden = !showGuide || feedPreview;
+    guideEl.hidden = !showGuide || feedPreview || zoomed;
     guideField.hidden = feedPreview;
     stageEl.classList.toggle("stage-feed", feedPreview);
+    stageEl.classList.toggle("zoom-2", zoomed);
+    stageEl.classList.toggle("grid-on", showGrid);
+    gridOverlay.hidden = !showGrid || zoomed;
+    gridToggle.setAttribute("aria-pressed", String(showGrid));
+    zoomToggle.setAttribute("aria-pressed", String(zoomed));
+    starterOverlay.hidden = state.text.trim().length > 0;
     canvas.setAttribute("aria-label", feedPreview
       ? "Preview of the 4:5 feed post. The text stays inside the safe zone."
       : "Preview of the update in a 9:16 story frame. The text stays inside the central 4:5 safe zone.");
@@ -1018,8 +1053,17 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       btn.setAttribute("aria-pressed", String(btn.dataset.preview === previewMode));
     }
     previewNote.textContent = feedPreview
-      ? "This is how the 4:5 post looks in the feed. The words stay inside the safe zone."
-      : "Words stay inside the bright 4:5 box. The dimmed top and bottom show only in the 9:16 story.";
+      ? "This is how the 4:5 post looks in the feed. Drag the bottom edge or tap a label, footer or mark on the image."
+      : "Words stay inside the bright 4:5 box. Drag its edge to switch Story and Feed, or tap the label, footer or mark on the image.";
+    if (tabsEl) {
+      for (const btn of tabsEl.querySelectorAll("button[data-tab]")) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.tab === activeTab));
+      }
+      for (const el of editorEl.querySelectorAll("[data-panel]")) {
+        el.dataset.active = String(el.dataset.panel === "all" || el.dataset.panel === activeTab);
+      }
+    }
+    applyThemeTint();
 
     const handle = displayHandle();
     contextHandle.textContent = handle;
@@ -1141,11 +1185,36 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
 
   function renderShelf() {
     shelfRow.textContent = "";
+    if (shelfChips) shelfChips.textContent = "";
     const empty = shelf.length === 0;
     shelfEmpty.hidden = !empty;
     shelfRow.hidden = empty;
     clearShelfBtn.hidden = empty;
+    if (shelfChips) shelfChips.hidden = empty;
     if (empty) return;
+    if (shelfChips) {
+      for (const post of shelf) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "shelf-chip";
+        chip.setAttribute("aria-label", "Open saved post: " + shelfTitle(post));
+        if (post.thumb) {
+          const img = document.createElement("img");
+          img.alt = "";
+          img.width = 44;
+          img.height = 44;
+          img.src = post.thumb;
+          chip.append(img);
+        } else {
+          const span = document.createElement("span");
+          span.className = "shelf-chip-empty";
+          span.textContent = "Aa";
+          chip.append(span);
+        }
+        chip.addEventListener("click", () => openPost(post));
+        shelfChips.append(chip);
+      }
+    }
     for (const post of shelf) {
       const item = document.createElement("div");
       item.className = "shelf-item";
@@ -1364,6 +1433,123 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     link.remove();
     statusEl.textContent = "Downloaded " + name + ".";
   }
+
+  // Tap a label, footer or watermark in the preview to open its settings.
+  function canvasPoint(event) {
+    const r = stageEl.getBoundingClientRect();
+    const fx = (event.clientX - r.left) / r.width;
+    const fy = (event.clientY - r.top) / r.height;
+    if (zoomed) {
+      const aspect = previewMode === "feed" ? 5 / 4 : 16 / 9;
+      const visH = aspect / (2 * (16 / 9));
+      return { x: STORY_W * (0.5 + (fx - 0.5) * 0.5), y: STORY_H * (0.5 + (fy - 0.5) * visH) };
+    }
+    if (previewMode === "feed") {
+      return { x: fx * STORY_W, y: SAFE_TOP + fy * SAFE_H };
+    }
+    return { x: fx * STORY_W, y: fy * STORY_H };
+  }
+
+  function openPanel(panel, el) {
+    activeTab = panel;
+    syncControls();
+    if (!el) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); } catch (err) {}
+    if (typeof el.focus === "function") {
+      try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
+    }
+  }
+
+  canvas.addEventListener("click", (event) => {
+    const hasText = state.text.trim().length > 0;
+    const p = canvasPoint(event);
+    if (watermark) {
+      const box = watermarkBox(watermark);
+      const left = state.watermarkPos === "top-left" || state.watermarkPos === "bottom-left";
+      const top = state.watermarkPos === "top-left" || state.watermarkPos === "top-right";
+      const x = left ? WM_INSET : STORY_W - WM_INSET - box.w;
+      const y = top ? SAFE_TOP + WM_INSET : SAFE_BOTTOM - WM_INSET - box.h;
+      const pad = 24;
+      if (p.x >= x - pad && p.x <= x + box.w + pad && p.y >= y - pad && p.y <= y + box.h + pad) {
+        openPanel("look", chooseWatermarkBtn);
+        return;
+      }
+    }
+    if (hasText && state.kicker.trim() && p.y >= SAFE_TOP + PAD_Y - 20 && p.y <= SAFE_TOP + PAD_Y + 56) {
+      openPanel("words", kickerInput);
+      return;
+    }
+    if (hasText && footerGroups().length > 0 && p.y >= SAFE_BOTTOM - PAD_Y - 90) {
+      openPanel("words", footerInput);
+    }
+  });
+
+  gridToggle.addEventListener("click", () => {
+    showGrid = !showGrid;
+    syncControls();
+  });
+
+  zoomToggle.addEventListener("click", () => {
+    zoomed = !zoomed;
+    syncControls();
+  });
+
+  if (tabsEl) {
+    tabsEl.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-tab]");
+      if (!btn) return;
+      activeTab = btn.dataset.tab;
+      syncControls();
+    });
+  }
+
+  // Drag the edge of the 4:5 box, or tap the handle, to switch Story and Feed.
+  let safeDrag = null;
+  let suppressHandleClick = false;
+  safeHandle.addEventListener("pointerdown", (event) => {
+    const r = stageEl.getBoundingClientRect();
+    safeDrag = { y: event.clientY, h: r.height, moved: false, mode: previewMode };
+    try { safeHandle.setPointerCapture(event.pointerId); } catch (err) {}
+    stageEl.classList.add("dragging");
+  });
+  safeHandle.addEventListener("pointermove", (event) => {
+    if (!safeDrag) return;
+    const dy = event.clientY - safeDrag.y;
+    if (Math.abs(dy) > 6) safeDrag.moved = true;
+    const limit = safeDrag.h * 0.28;
+    const shift = Math.max(-limit, Math.min(limit, dy));
+    stageEl.style.setProperty("--drag-shift", shift + "px");
+    const pass = safeDrag.mode === "story" ? dy > safeDrag.h * 0.16 : dy < -safeDrag.h * 0.16;
+    safeHandle.classList.toggle("drag-ok", pass);
+  });
+  function endSafeDrag(event) {
+    if (!safeDrag) return;
+    const dy = event.clientY - safeDrag.y;
+    const drag = safeDrag;
+    safeDrag = null;
+    stageEl.classList.remove("dragging");
+    stageEl.style.removeProperty("--drag-shift");
+    safeHandle.classList.remove("drag-ok");
+    suppressHandleClick = drag.moved;
+    if (!drag.moved || Math.abs(dy) < drag.h * 0.16) return;
+    if (drag.mode === "story" && dy > 0) previewMode = "feed";
+    else if (drag.mode === "feed" && dy < 0) previewMode = "story";
+    syncControls();
+    statusEl.textContent = previewMode === "feed" ? "Feed 4:5 preview." : "Story 9:16 preview.";
+  }
+  safeHandle.addEventListener("pointerup", endSafeDrag);
+  safeHandle.addEventListener("pointercancel", () => {
+    safeDrag = null;
+    stageEl.classList.remove("dragging");
+    stageEl.style.removeProperty("--drag-shift");
+    safeHandle.classList.remove("drag-ok");
+  });
+  safeHandle.addEventListener("click", () => {
+    if (suppressHandleClick) { suppressHandleClick = false; return; }
+    previewMode = previewMode === "feed" ? "story" : "feed";
+    syncControls();
+  });
 
   updateText.addEventListener("input", () => {
     state.text = updateText.value.slice(0, MAX_LEN);

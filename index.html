@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="https://media.jao.life/storyline/apple-touch-icon.png">
   <link rel="icon" href="https://media.jao.life/storyline/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="https://media.jao.life/storyline/favicon.svg" sizes="any">
-  <link rel="stylesheet" href="https://css.jao.life/kernel.css?v=9">
+  <link rel="stylesheet" href="https://css.jao.life/kernel.css?v=10">
   <script src="https://js.jao.life/site.js?v=1"></script>
 </head>
 <body class="page-storyline min-h-100vh min-h-1 p-calc-12px-1-2vw-calc-10px-2-4vw-ma-54ca font-jao-font-sans-2 text-16px-2 leading-1-45-3 text-text bg-bg-2 font-smooth-1 motion-off-storyline">
@@ -112,55 +112,52 @@
     <p class="lede focus-visible-outline-3 focus-visible-outline-offset-1 max-w-62ch m-min-14px-calc-8px-0-5vw-0-min-18px-7155 color-muted-12 text-min-16px-calc-14px-0-15vw leading-1-45-3">What do you want to share? Make a post for your feed and story, then save both sizes.</p>
     </section>
 
-    <section class="starter" aria-labelledby="starterTitle">
-      <div class="starter-head">
-        <h2 id="starterTitle">Start from a card</h2>
-        <p>One tap sets the words and the look. Change anything you like.</p>
-      </div>
-      <div class="starter-row" id="starters">
-        <button type="button" class="starter-card" data-template="new" aria-label="Start with New post">
-          <span class="starter-thumb" aria-hidden="true">Aa</span>
-          <span class="starter-name">New post</span>
-          <span class="starter-meta">Night · Soft glow</span>
-        </button>
-        <button type="button" class="starter-card" data-template="bts" aria-label="Start with Behind the scenes">
-          <span class="starter-thumb" aria-hidden="true">Aa</span>
-          <span class="starter-name">Behind the scenes</span>
-          <span class="starter-meta">Paper · Paper grain</span>
-        </button>
-        <button type="button" class="starter-card" data-template="win" aria-label="Start with A small win">
-          <span class="starter-thumb" aria-hidden="true">Aa</span>
-          <span class="starter-name">A small win</span>
-          <span class="starter-meta">Moss · Soft glow</span>
-        </button>
-        <button type="button" class="starter-card" data-template="question" aria-label="Start with Question for you">
-          <span class="starter-thumb" aria-hidden="true">Aa</span>
-          <span class="starter-name">Question for you</span>
-          <span class="starter-meta">Sun · Soft edge</span>
-        </button>
-        <button type="button" class="starter-card" data-template="link" aria-label="Start with Link in bio">
-          <span class="starter-thumb" aria-hidden="true">Aa</span>
-          <span class="starter-name">Link in bio</span>
-          <span class="starter-meta">Plum · Soft glow</span>
-        </button>
-      </div>
-    </section>
-
     <div class="workspace focus-visible-outline-3 focus-visible-outline-offset-1 grid grid-template-columns-minmax-0-1fr gap-min-22px-calc-14px-0-8vw items-start min-w-900:grid-template-columns-minmax-0-430px-minmax-0-1fr min-w-900:gap-min-40px-calc-20px-1-5vw">
       <section class="preview focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-12px justify-items-center min-w-0 min-w-900:order-1 min-w-900:position-sticky min-w-900:top-20px" aria-label="Preview">
-        <div class="preview-switch">
-          <div class="segmented focus-visible-outline-3 focus-visible-outline-offset-1 inline-flex flex-wrap gap-3 w-fit-content p-3px border-1 rounded-11px bg-surface-2-2" role="group" aria-label="Preview shape">
-            <button type="button" class="seg font-inherit color-inherit tap-transparent focus-visible-outline-3 focus-visible-outline-offset-1 min-h-44px p-0-12px border-0 rounded-8px bg-clear color-muted-12 text-13px weight-650-9 leading-close whitespace-nowrap cursor-pointer transition-background-color-0-15s-ease-color-dd6b aria-pressed-true-bg-accent aria-pressed-true-color-accent-ink" data-preview="story" aria-pressed="true">Story 9:16</button>
-            <button type="button" class="seg font-inherit color-inherit tap-transparent focus-visible-outline-3 focus-visible-outline-offset-1 min-h-44px p-0-12px border-0 rounded-8px bg-clear color-muted-12 text-13px weight-650-9 leading-close whitespace-nowrap cursor-pointer transition-background-color-0-15s-ease-color-dd6b aria-pressed-true-bg-accent aria-pressed-true-color-accent-ink" data-preview="feed" aria-pressed="false">Feed 4:5</button>
-          </div>
-        </div>
-        <div class="stage focus-visible-outline-3 focus-visible-outline-offset-1 position-relative w-full max-w-min-100pct-300px aspect-9-16 rounded-20px overflow-hidden bg-0b0d0c shadow-0-0-0-1px-var-border-var-shadow min-w-600-max-w-899:max-w-min-100pct-340px min-w-900:max-w-min-100pct-420px-calc-100vh-210px-b7e8" id="stage">
+        <div class="stage focus-visible-outline-3 focus-visible-outline-offset-1 position-relative w-full max-w-min-100pct-300px aspect-9-16 rounded-20px overflow-hidden bg-0b0d0c min-w-600-max-w-899:max-w-min-100pct-340px min-w-900:max-w-min-100pct-420px-calc-100vh-210px-b7e8" id="stage">
           <canvas id="preview" width="1080" height="1920" role="img" aria-label="Preview of the update in a 9:16 story frame. The text stays inside the central 4:5 safe zone." class="focus-visible-outline-3 focus-visible-outline-offset-1 block w-full h-100pct-3"></canvas>
           <div class="guide focus-visible-outline-3 focus-visible-outline-offset-1 hidden-display-none position-absolute inset-0 pointer-events-none" id="guide" aria-hidden="true">
             <span class="trim trim-top focus-visible-outline-3 focus-visible-outline-offset-1 position-absolute left-0 right-0 bg-rgba-8-10-9-0-6 top-0 h-trim"></span>
             <span class="trim trim-bottom focus-visible-outline-3 focus-visible-outline-offset-1 position-absolute left-0 right-0 bg-rgba-8-10-9-0-6 bottom-0 h-trim"></span>
-            <span class="safe-outline focus-visible-outline-3 focus-visible-outline-offset-1 position-absolute left-0 right-0 top-trim h-calc-100pct-var-trim-2 border-2px-solid-ffffff shadow-0-0-0-1px-rgba-0-0-0-0-28"></span>
-            <span class="guide-tag focus-visible-outline-3 focus-visible-outline-offset-1 position-absolute top-trim left-8px transform-translatey-50pct p-5px-8px rounded-pill bg-ffffff color-0b0d0c font-jao-font-sans-2 text-12px font-semibold leading-close whitespace-nowrap">4:5 safe zone</span>
+            <span class="safe-outline focus-visible-outline-3 focus-visible-outline-offset-1 position-absolute left-0 right-0 top-trim h-calc-100pct-var-trim-2"></span>
+            <span class="guide-badge">4:5</span>
+          </div>
+          <div class="grid-overlay" id="gridOverlay" aria-hidden="true" hidden>
+            <span class="gv gv1"></span>
+            <span class="gv gv2"></span>
+            <span class="gh gh1"></span>
+            <span class="gh gh2"></span>
+          </div>
+          <button type="button" class="safe-handle" id="safeHandle" aria-label="Switch between Story and Feed preview" title="Drag the 4:5 edge to switch between Story and Feed"><span class="safe-handle-grip" aria-hidden="true"></span></button>
+          <div class="starter-overlay" id="starterOverlay">
+            <p class="starter-overlay-title">Start from a card</p>
+            <div class="starter-row" id="starters">
+              <button type="button" class="starter-card" data-template="new" aria-label="Start with New post">
+                <span class="starter-thumb" aria-hidden="true">Aa</span>
+                <span class="starter-name">New post</span>
+                <span class="starter-meta">Night · Soft glow</span>
+              </button>
+              <button type="button" class="starter-card" data-template="bts" aria-label="Start with Behind the scenes">
+                <span class="starter-thumb" aria-hidden="true">Aa</span>
+                <span class="starter-name">Behind the scenes</span>
+                <span class="starter-meta">Paper · Paper grain</span>
+              </button>
+              <button type="button" class="starter-card" data-template="win" aria-label="Start with A small win">
+                <span class="starter-thumb" aria-hidden="true">Aa</span>
+                <span class="starter-name">A small win</span>
+                <span class="starter-meta">Moss · Soft glow</span>
+              </button>
+              <button type="button" class="starter-card" data-template="question" aria-label="Start with Question for you">
+                <span class="starter-thumb" aria-hidden="true">Aa</span>
+                <span class="starter-name">Question for you</span>
+                <span class="starter-meta">Sun · Soft edge</span>
+              </button>
+              <button type="button" class="starter-card" data-template="link" aria-label="Start with Link in bio">
+                <span class="starter-thumb" aria-hidden="true">Aa</span>
+                <span class="starter-name">Link in bio</span>
+                <span class="starter-meta">Plum · Soft glow</span>
+              </button>
+            </div>
           </div>
           <div class="context-layer" aria-hidden="true">
             <div class="context-top">
@@ -174,11 +171,25 @@
             </div>
           </div>
         </div>
-        <p class="preview-note focus-visible-outline-3 focus-visible-outline-offset-1 max-w-420px m-0 color-muted-12 text-13px leading-1-45-3 text-center" id="previewNote">Words stay inside the bright 4:5 box. The dimmed top and bottom show only in the 9:16 story.</p>
+        <div class="stage-tools" role="group" aria-label="Preview tools">
+          <div class="segmented" role="group" aria-label="Preview shape">
+            <button type="button" class="seg" data-preview="story" aria-pressed="true">Story</button>
+            <button type="button" class="seg" data-preview="feed" aria-pressed="false">Feed 4:5</button>
+          </div>
+          <button type="button" class="tool-btn" id="gridToggle" aria-pressed="false" title="Show a rule-of-thirds grid">Grid</button>
+          <button type="button" class="tool-btn" id="zoomToggle" aria-pressed="false" title="Zoom the preview to 2×">Zoom 2×</button>
+        </div>
+        <p class="preview-note focus-visible-outline-3 focus-visible-outline-offset-1 max-w-420px m-0 color-muted-12 text-13px leading-1-45-3 text-center" id="previewNote">Words stay inside the bright 4:5 box. Drag its edge to switch between Story and Feed, or tap the label, footer or mark on the image.</p>
       </section>
 
       <section class="editor focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-min-18px-calc-13px-0-45vw min-w-0 p-min-24px-calc-15px-0-8vw border-1 rounded-20px bg-surface-2 shadow-0-10px-30px-rgba-0-0-0-0-06" aria-label="Update editor">
-        <div class="field focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0 hidden-display-none">
+        <div class="shelf-chips" id="shelfChips" hidden></div>
+        <nav class="editor-tabs" aria-label="Editor sections">
+          <button type="button" class="editor-tab" data-tab="words" aria-pressed="true">Words</button>
+          <button type="button" class="editor-tab" data-tab="look" aria-pressed="false">Look</button>
+          <button type="button" class="editor-tab" data-tab="more" aria-pressed="false">More</button>
+        </nav>
+        <div class="field focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0 hidden-display-none" data-panel="words" data-active="true">
           <div class="field-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline justify-space-between gap-8px">
             <label for="updateText" class="focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2">What do you want to share?</label>
             <span class="count focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 font-jao-font-mono text-12px whitespace-nowrap" id="count">0 / 500</span>
@@ -188,7 +199,7 @@
           <p class="hint focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-4" id="smallNote" hidden>The text is very small in the image. Shorten the post to make it easier to read.</p>
         </div>
 
-        <div class="field-pair">
+        <div class="field-pair" data-panel="words" data-active="true">
           <div class="field focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0 hidden-display-none">
             <label for="kickerText" class="focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2">Small label <span class="optional focus-visible-outline-3 focus-visible-outline-offset-1 ml-4px color-muted-12 text-12px weight-400">optional</span></label>
             <input id="kickerText" type="text" maxlength="28" placeholder="NEW VIDEO" autocomplete="off" class="font-inherit color-inherit focus-visible-outline-3 focus-visible-outline-offset-1 w-full p-12px-13px border-1 rounded-5 bg-surface-2-2 text-text text-16px-2 leading-1-45-3 min-h-48px placeholder-color-muted placeholder-opacity-0-82 focus-border-color-accent focus-outline-3 focus-outline-offset-2">
@@ -198,14 +209,14 @@
             <input id="highlightText" type="text" maxlength="40" placeholder="A word from your post" autocomplete="off" class="font-inherit color-inherit focus-visible-outline-3 focus-visible-outline-offset-1 w-full p-12px-13px border-1 rounded-5 bg-surface-2-2 text-text text-16px-2 leading-1-45-3 min-h-48px placeholder-color-muted placeholder-opacity-0-82 focus-border-color-accent focus-outline-3 focus-outline-offset-2">
           </div>
         </div>
-        <p class="hint focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-4">The small label sits above the words. Matching highlight words show in the accent colour.</p>
+        <p class="hint focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-4" data-panel="words" data-active="true">The small label sits above the words. Matching highlight words show in the accent colour.</p>
 
-        <div class="field focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0 hidden-display-none">
+        <div class="field focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0 hidden-display-none" data-panel="words" data-active="true">
           <label for="footerText" class="focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2">Footer <span class="optional focus-visible-outline-3 focus-visible-outline-offset-1 ml-4px color-muted-12 text-12px weight-400">optional</span></label>
           <input id="footerText" type="text" maxlength="60" placeholder="@yourhandle or a date" autocomplete="off" class="font-inherit color-inherit focus-visible-outline-3 focus-visible-outline-offset-1 w-full p-12px-13px border-1 rounded-5 bg-surface-2-2 text-text text-16px-2 leading-1-45-3 min-h-48px placeholder-color-muted placeholder-opacity-0-82 focus-border-color-accent focus-outline-3 focus-outline-offset-2">
         </div>
 
-        <div class="control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0">
+        <div class="control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0" data-panel="more" data-active="false">
           <div class="control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px">
             <span class="control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2" id="platformLabel">Add your handles</span>
             <span class="control-note focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px" id="platformName">None</span>
@@ -235,7 +246,7 @@
           </div>
         </div>
 
-        <div class="control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0">
+        <div class="control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0" data-panel="look" data-active="false">
           <div class="control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px">
             <span class="control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2" id="themeLabel">Theme</span>
             <span class="control-note focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px" id="themeName">Night</span>
@@ -250,7 +261,7 @@
           </div>
         </div>
 
-        <div class="control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0">
+        <div class="control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0" data-panel="look" data-active="false">
           <div class="control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px">
             <span class="control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2" id="textureLabel">Backdrop</span>
             <span class="control-note focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px" id="textureName">Clean</span>
@@ -263,7 +274,7 @@
           </div>
         </div>
 
-        <div class="control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0">
+        <div class="control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0" data-panel="more" data-active="false">
           <span class="control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2" id="lookLabel">My look</span>
           <div class="look-row">
             <button type="button" class="ghost-btn" id="saveLook">Save my look</button>
@@ -272,7 +283,7 @@
           <p class="look-note" id="lookNote">Save your theme, type, backdrop, footer and handles for next time.</p>
         </div>
 
-        <div class="control-row focus-visible-outline-3 focus-visible-outline-offset-1 flex flex-wrap items-end gap-12px-16px">
+        <div class="control-row focus-visible-outline-3 focus-visible-outline-offset-1 flex flex-wrap items-end gap-12px-16px" data-panel="look" data-active="false">
           <div class="control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0">
             <span class="control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2" id="fontLabel">Font</span>
             <div class="segmented focus-visible-outline-3 focus-visible-outline-offset-1 inline-flex flex-wrap gap-3 w-fit-content max-w-strip p-3px border-1 rounded-11px bg-surface-2-2" role="group" aria-labelledby="fontLabel" id="fonts">
@@ -290,7 +301,7 @@
           </div>
         </div>
 
-        <div class="control-row focus-visible-outline-3 focus-visible-outline-offset-1 flex flex-wrap items-end gap-12px-16px">
+        <div class="control-row focus-visible-outline-3 focus-visible-outline-offset-1 flex flex-wrap items-end gap-12px-16px" data-panel="look" data-active="false">
           <div class="control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0">
             <span class="control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2" id="alignLabel">Align</span>
             <div class="segmented focus-visible-outline-3 focus-visible-outline-offset-1 inline-flex flex-wrap gap-3 w-fit-content max-w-strip p-3px border-1 rounded-11px bg-surface-2-2" role="group" aria-labelledby="alignLabel" id="aligns">
@@ -304,12 +315,12 @@
           </label>
         </div>
 
-        <div class="look-row">
+        <div class="look-row" data-panel="more" data-active="false">
           <button type="button" class="ghost-btn" id="keepPost" disabled>Keep this post</button>
           <p class="look-note">Adds a small copy to your shelf below.</p>
         </div>
 
-        <div class="downloads focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-10px" aria-label="Share and download">
+        <div class="downloads focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-10px" aria-label="Share and download" data-panel="all" data-active="true">
           <button type="button" class="download font-inherit color-inherit tap-transparent focus-visible-outline-3 focus-visible-outline-offset-1 hidden-display-none flex flex-col items-center justify-center gap-3px w-full min-h-58px p-10px-14px border-1px-solid-var-border-strong rounded-14px bg-surface-2-2 text-text text-center cursor-pointer transition-background-color-0-15s-ease-border-ad51 primary-border-color-accent primary-bg-accent primary-color-accent-ink hover-not-disabled-border-color-text primary-hover-not-disabled-border-color-accent primary-hover-not-disabled-filter-brightness-1-06 active-not-disabled-transform-translatey-1px disabled-opacity-0-45 disabled-cursor-not-allowed" id="shareStory" hidden disabled>
             <span class="download-title focus-visible-outline-3 focus-visible-outline-offset-1 text-15px font-bold leading-1-2">Share story image</span>
             <span class="download-sub focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px leading-11 color-accent-ink-2 opacity-0-82">Open the Share menu to save to Photos</span>
@@ -323,8 +334,8 @@
             <span class="download-sub focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px leading-11 color-accent-ink-2 opacity-0-82">1080 × 1350 · Feed crop</span>
           </button>
         </div>
-        <p class="status focus-visible-outline-3 focus-visible-outline-offset-1 min-h-18px m-0 color-muted-12 text-12px leading-1-4" id="status" role="status" aria-live="polite"></p>
-        <p class="privacy-note focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-45-3">No cookies, no tracking. Your draft, look and shelf stay in this browser.</p>
+        <p class="status focus-visible-outline-3 focus-visible-outline-offset-1 min-h-18px m-0 color-muted-12 text-12px leading-1-4" id="status" role="status" aria-live="polite" data-panel="all" data-active="true"></p>
+        <p class="privacy-note focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-45-3" data-panel="all" data-active="true">No cookies, no tracking. Your draft, look and shelf stay in this browser.</p>
       </section>
     </div>
 
@@ -342,7 +353,7 @@
 
     <footer class="site-foot">
       <p>About this site: your post is drawn in this browser and nothing is uploaded. Your draft, look and shelf stay in this browser. No cookies, no tracking. Your theme choice is saved in this browser only.</p>
-      <p>Updated December 25, 2026.</p>
+      <p>Updated December 26, 2026.</p>
       <div class="foot-actions"><button type="button" class="site-btn" data-share><span class="action-label">Share this page</span></button></div>
       <nav class="foot-links" aria-label="Site links"><a href="https://jao.life/">jao.life</a> <a href="https://updates.jao.life/">Updates</a> <a href="https://privacy.jao.life/">Privacy policy</a></nav>
     </footer>
@@ -351,16 +362,9 @@
   <!-- The tip card, pinned to the bottom edge. The banner script adds the
        strip under it. -->
   <div class="dock fixed left-0 right-0 bottom-0 z-30 flex flex-col items-end gap-1 pointer-events-none max-w-240:var-card-gap focus-visible-outline-3 focus-visible-outline-offset-1">
-    <button type="button" class="tip-card mr-1 pointer-events-auto flex items-center gap-2 max-w-1 p-2 bg-surface border-1 rounded-1 text-text-primary font-family-inherit text-left cursor-pointer shadow-1 hover-bg-surface-hover hover-border-hex-3f3f46 focus-visible-outline-1 focus-visible-outline-offset-1 max-h-480:gap-4 max-h-480:p-3 max-h-480:rounded-2 max-h-360:hidden max-w-240:gap-strip max-w-240:mr-2 max-w-240:p-10 max-w-240:max-w-3 max-w-240:rounded-2 light:hover-border-hex-cfcfd6 light:shadow-2 font-inherit color-inherit tap-transparent focus-visible-outline-3" data-tip-open="" aria-label="Send a tip">
-      <span class="tip-card-dot flex-none w-2 h-1 rounded-pill bg-hex-a4c639 max-h-360:w-5 max-h-360:h-4 max-w-240:w-5 max-w-240:h-4 focus-visible-outline-3 focus-visible-outline-offset-1" aria-hidden="true"></span>
-      <span class="tip-card-text flex flex-col gap-3 min-w-0 focus-visible-outline-3 focus-visible-outline-offset-1">
-        <span class="tip-card-title text-1 font-semibold leading-1 max-h-480:text-3 max-h-360:text-4 max-w-240:text-4 max-w-240:leading-6 focus-visible-outline-3 focus-visible-outline-offset-1">Send a tip</span>
-        <span class="tip-card-sub text-2 text-text-secondary leading-2 max-h-480:hidden max-w-240:hidden focus-visible-outline-3 focus-visible-outline-offset-1">PayPal · Cash App · Venmo · Chime · Bitcoin</span>
-      </span>
-      <svg class="tip-card-arrow flex-none w-3 h-2 text-text-secondary max-h-480:w-4 max-h-480:h-3 max-h-360:w-6 max-h-360:h-5 max-w-240:w-6 max-w-240:h-5 focus-visible-outline-3 focus-visible-outline-offset-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 6l6 6-6 6" class="focus-visible-outline-3 focus-visible-outline-offset-1"></path>
-      </svg>
-    </button>
+    <button type="button" class="tip-fab" data-tip-open="" aria-label="Send a tip" title="Send a tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.3 5.6 14a4.6 4.6 0 0 1 6.4-6.5 4.6 4.6 0 0 1 6.4 6.5Z"></path></svg>
+      </button>
   </div>
 
   <script src="./storyline.js" defer></script>

@@ -2,6 +2,13 @@
 
 Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-26
+
+### 16:25 ET
+
+- Redesign the studio around the preview. One paper-and-ink look replaces the mixed dark and cream panels, and a light tint of the canvas theme colours the page. The stage is a soft rounded phone frame with a small `4:5` badge and a handle on the bottom edge of the box: drag the edge down for Feed or up for Story, or tap it. A compact Story and Feed 4:5 switch, a Grid button (rule-of-thirds grid) and a Zoom 2× button sit under the frame.
+- Starter cards show inside the preview until the post has words. On phones the editor has Words, Look and More tabs, and a row of recent shelf thumbnails sits above them. Tap the label, footer or watermark in the preview to open its settings. The tip card becomes a small round button above the banner. Load the shared stylesheet as `kernel.css?v=10` and bump the cache to `storyline-v15`. Update the README.
+
 ## 2026-12-25
 
 ### 21:03 ET
