@@ -34,7 +34,7 @@ Its styles come from the shared style sheet at [css.jao.life/kernel.css](https:/
 
 The script draws the update on a canvas in the browser and makes the PNG files there. Nothing is uploaded, and there is no server.
 There is no build step, no ready-made code packages, no cookies, no tracking, and no API keys.
-The only requests to another site are for the shared style sheet, the shared helper script `site.js?v=1` from `js.jao.life`, the tab icon and home-screen icons, the banner script from `banner.jao.life`, and the tip dialog from `tip.jao.life` when someone taps the tip card.
+The only requests to another site are for the shared style sheet, the shared helper script `site.js?v=1` from `js.jao.life`, the tab icon, home-screen icons, and install screenshots from `media.jao.life`, the banner script from `banner.jao.life`, and the tip dialog from `tip.jao.life` when someone taps the tip card.
 A strict content security policy allows only those scripts, the page's own script, worker and web manifest, styles written inside the page for the tip dialog, images from `media.jao.life` and pictures stored as text (data URLs), and one small line of code from the service worker that resets the banner.
 
 The footer has an About this site note, the Updated date, a **Share this page** button, and links to `jao.life`, Updates, and the privacy policy at `privacy.jao.life`.
