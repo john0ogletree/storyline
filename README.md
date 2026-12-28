@@ -1,30 +1,132 @@
-# storyline.jao.life
+# Storyline
 
-A place to write a text update for Instagram at [storyline.jao.life](https://storyline.jao.life). The update sits in the 4:5 safe zone of a 9:16 story frame. The page has one paper-and-ink look: a cream masthead with a large serif title, a paper backdrop, cream cards, serif headings and field labels and pill controls, with the dark canvas as the only dark object. A light tint of the chosen canvas theme colours the page around it, and on wide screens the preview stays in view beside the editor. The layout is compact: small panels, short gaps and tight spacing in the masthead, cards, editor, preview, downloads and shelf. On wide screens the preview panel is only as wide as the stage and its padding, so it does not leave empty dark space around the stage.
+A place to write a text update for Instagram at [storyline.jao.life](https://storyline.jao.life).
 
-## What this is
+## In plain words
 
-Five files: `index.html`, `storyline.js`, `sw.js`, `404.html` and `manifest.webmanifest`. Its styles come from the shared stylesheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css), like the other sites, with the Storyline page styles (`.page-storyline`) as utility classes on the page elements and a few small `.page-storyline` component rules for the studio, starter cards and shelf. The script draws the update on a canvas in the browser and makes the PNG files there; nothing is uploaded and there is no server. It has no build step, no npm, no cookies, no tracking and no API keys. The only requests to another site are for that stylesheet, the shared helper script `site.js?v=1` from `js.jao.life`, the tab icon and the app icons, the banner script from `banner.jao.life`, and the tip dialog from `tip.jao.life` when someone taps the tip card. A strict content security policy allows those scripts, the page's own script, worker and manifest, inline styles for the tip dialog, images from `media.jao.life` and data URLs, and one small inline banner reset from the service worker. The footer has an About this site note, the Updated date, a Share this page button and links to `jao.life`, Updates and the privacy policy at `privacy.jao.life`. The shared helper script adds the Auto, Light and Dark theme buttons; a visitor's theme choice stays in this browser only, in local storage, and is never sent anywhere. The tab icon, app icons and share card are in the `media` repo, served at `media.jao.life`, at `storyline/favicon.svg`, `storyline/icon-192.png`, `storyline/icon-512.png`, `storyline/apple-touch-icon.png` and `storyline/og.png`. The tab icon and app icons show the J ring around a laurel wreath with a sunny hill landscape. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white. The share card shows the mark in a white tile next to the page title. A web manifest lets a visitor add the tool to a phone home screen and open it full screen, with a preview of the page in the install prompt. A service worker keeps the page, its script, the shared stylesheet and the shared helper script in the browser, so the tool opens and works with no network.
+Storyline makes a picture with your words on it.
+The picture is a tall story image (9:16). Your words stay inside the middle 4:5 area, so they also show in a feed post.
+The numbers 9:16 and 4:5 describe the shape: width compared with height.
+You can change the colours and letter style, add a footer, icons, a picture, and a watermark. Then you save the picture as a PNG file.
+Everything runs in your browser. Nothing you type or add is uploaded to a server.
 
-## How it works
+## Words used here
 
-The story canvas is 1080 × 1920 (9:16). The 4:5 feed safe zone is 1080 × 1350, centered, so the top and bottom 285 px show only in a story. Text stays inside the safe zone, with 88 px side padding and 92 px top and bottom padding. The text size starts at 150 px and shrinks to fit the zone, down to 1 px, and below 1 px for very many line breaks, so every line shows. The guide on screen dims the top and bottom areas; the exported files have no guide. There are six themes — Night, Paper, Moss, Sun, Plum and Remembrance — three system fonts, bold or regular weight, left or center align and an optional footer of up to 60 characters. The footer can have one or more platform icons: Instagram, TikTok, X, Threads, Facebook, Bluesky, GitHub, Twitch, YouTube, Snapchat, LinkedIn and Website. Tap the buttons to pick several, or None to clear them. The icons draw in the theme accent colour before the footer text, or alone, and the vectors sit in the page like the link card icons on jao.life, so the tool still makes no new request. Each selected icon can have its own handle: tick Use a different handle for an icon to show a field for each selected icon. An empty field uses the footer text, and a handle can be up to 40 characters. An icon with its own handle draws as its own icon and handle pair after the icons that share the footer, and the footer wraps to more lines when it does not fit on one line. The update has a limit of 500 characters, and no line is cut: the text shrinks until all of it fits the zone. When the fitted text is under 34 px on the 1080-wide canvas, about 12 px on a 390 px wide phone, a short note under the update field says it is very small in the image. The counter shows the number of characters used out of 500. The update text is not saved in the draft, so the update field is empty when you come back. When the update field has text, the page asks before it closes or reloads, so an update is not lost by accident. The browser shows its own short message. The theme, font, weight, align, footer, icons, handles, backdrop and box stay in the draft. A picture added with Add a picture is not saved in the draft.
+- **PNG:** a common picture file type. It keeps text and edges sharp, and it can keep a transparent background.
+- **Canvas:** a blank drawing area in the browser. The script paints the words, picture, and background on it.
+- **Web manifest:** a small setup file. It gives the page a name, colours, and icons, and lets a visitor add the page to a phone home screen.
+- **Local storage (`localStorage`):** a small storage box inside the browser. It keeps data on this device only, not on a server.
+- **Cookie:** a small file a website can ask your browser to store so it can remember you later. **Tracking:** tools that follow what you do across sites.
+- **Service worker:** a small helper that saves copies of the page and its files in the browser for offline use.
+- **Style sheet:** a file that tells web pages how to look. **Helper script:** a small set of instructions that the browser runs.
+- **Content security policy:** a safety rule that limits which other sites the page may load files from.
+- **Data URL:** a picture stored as text inside the page.
+- **Handle:** the username a person uses on a social app.
+- **Tab icon:** the small picture in a browser tab. **Home-screen icons:** the pictures on a phone's main screen. **Share card:** the picture shown when a link is shared.
+- **Install prompt:** the question a device shows when you choose to add a page to the home screen.
+- **Pixel (px):** a tiny dot in a picture or on a screen.
+- **API key:** a secret password that lets a page use an online service. This tool needs none.
 
-The page opens with a studio bar that shows the current handle. Five starter cards — New post, Behind the scenes, A small win, Question for you and Link in bio — show inside the preview until the post has words. One tap on a card fills the words and the whole look — theme, font, weight, align, backdrop, footer and icons. A small label of up to 28 characters draws above the update text in the top part of the safe zone, and matching highlight words of up to 40 characters draw in the theme accent colour within each line. The Backdrop control picks Clean, Soft glow, Paper grain or Soft edge; the glow, grain and edge draw on the canvas and stay in the exported PNG files. The Picture control adds an image with the words: Add a picture opens the file picker, and Change picture or Remove picture replaces or clears it. A JPEG, PNG, WebP or other image file up to 20 MB shows whole in a rounded box above the words, inside the 4:5 safe zone. The box takes up to 58% of the safe zone height, keeps the picture's shape and is centred. The words keep a minimum size of 34 px on the canvas, so when the words are long the box shrinks first, down to 22% of the safe zone height. If the words still do not fit at the smallest box, they shrink more and the editor shows its small-text note. The picture shows in the preview, the shelf picture, the Share story image and both PNG downloads. It is never uploaded, it is not saved in the draft, My look or the shelf, and a starter card or an opened shelf post clears it. A Watermark control adds a small brand mark: Add watermark opens the file picker, and Change watermark or Remove watermark replaces or clears it. An image file up to 5 MB draws as a background overlay in the corner you pick — Top left, Top right, Bottom left or Bottom right — inside the 4:5 safe zone, so it shows in the story and the feed post. The mark draws after the backdrop and behind the picture, the words, the small label and the footer, so the words stay on top. Size is Small, Medium or Large, and Opacity runs from 10% to 100%. The mark is never uploaded; it stays in this browser in `localStorage` under `storyline-watermark-v1`, and the corner, size and opacity stay in the draft and My look. The Story and Feed 4:5 switch under the frame changes only the preview: Story shows the 9:16 canvas with the guide and phone context, and Feed shows the 4:5 crop without the guide or the phone context. The bottom edge of the 4:5 box is also a handle: drag it down for Feed or up for Story, or tap it to switch. The guide draws a soft outline, a small `4:5` badge and a handle instead of a labelled box; a Grid button adds a rule-of-thirds grid and a Zoom 2× button doubles the preview. On phones the editor has three tabs — Words, Look and More — so the controls stay near the preview, and a row of the recent shelf thumbnails sits above them. The workspace keeps the same two columns on phones as on desktop: the editor on the left and the preview on the right. The field pairs and the download buttons also stay in two columns at every width. Tap the small label, the footer or the watermark in the preview to open its settings. My look saves the theme, type, footer, handles, icons, backdrop and watermark settings in `localStorage` under `storyline-look-v1`, and My look can apply it again. Keep this post, the download buttons and the Share button add the post to Your shelf, a local row of up to six recent posts with a small picture, the words and the look. Tap a shelf card to open it in the editor, or Remove, or Clear shelf. The shelf stays in `localStorage` under `storyline-posts-v1`. The service worker keeps the page, its script and the shared stylesheet for offline use. At the bottom of the page is a fixed dock: a small round tip button sits above the deadline banner, and the banner script from `banner.jao.life` adds the strip under it. The tip dialog script from `tip.jao.life` loads only on the first tap of the card. The page keeps clear space at the end for the dock, and the service worker clears the banner's saved hide choice at the start of each visit, so the strip shows again. On a phone browser that can share files, a Share 9:16 PNG button opens the phone's Share menu with the story image, so it is easy to save to Photos. Browsers that cannot share files hide that button, and the Download buttons stay as the fallback. If the browser stops the Share menu from opening, the story image downloads instead; closing the Share menu does nothing. The 9:16 PNG is the full canvas; the 4:5 PNG is the crop from y=285 to y=1635. The draft stays in this browser only, in `localStorage`.
+## What this site is
+
+The site uses five files: `index.html`, `storyline.js`, `sw.js`, `404.html`, and `manifest.webmanifest`.
+Its styles come from the shared style sheet at [css.jao.life/kernel.css](https://css.jao.life/kernel.css), with the Storyline page styles in `.page-storyline`.
+
+The script draws the update on a canvas in the browser and makes the PNG files there. Nothing is uploaded, and there is no server.
+There is no build step, no ready-made code packages, no cookies, no tracking, and no API keys.
+The only requests to another site are for the shared style sheet, the shared helper script `site.js?v=1` from `js.jao.life`, the tab icon and home-screen icons, the banner script from `banner.jao.life`, and the tip dialog from `tip.jao.life` when someone taps the tip card.
+A strict content security policy allows only those scripts, the page's own script, worker and web manifest, styles written inside the page for the tip dialog, images from `media.jao.life` and pictures stored as text (data URLs), and one small line of code from the service worker that resets the banner.
+
+The footer has an About this site note, the Updated date, a **Share this page** button, and links to `jao.life`, Updates, and the privacy policy at `privacy.jao.life`.
+The shared helper script adds the **Auto**, **Light**, and **Dark** theme buttons. A visitor's theme choice stays in this browser only, in local storage (`localStorage`), and is never sent anywhere.
+
+The tab icon, home-screen icons, and share card are in the `media` repo at `media.jao.life/storyline/`.
+They show the J ring around a laurel wreath with a sunny hill landscape. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card shows the mark in a white tile next to the page title.
+The web manifest lets a visitor add the tool to a phone home screen and open it full screen. The install prompt shows a preview of the page.
+A service worker keeps the page, its script, the shared style sheet, and the shared helper script in the browser, so the tool opens and works with no network.
+
+## How to make a post
+
+### 1. Write the update
+
+The update has a limit of 500 characters (letters, spaces, and symbols). The counter shows how many you have used.
+No line is cut. The text starts at 150 px and shrinks until all of it fits the safe zone. It can shrink below 1 px if there are very many line breaks.
+When the fitted text is under 34 px on the 1080-wide canvas, about 12 px on a 390 px wide phone, a short note under the update field says the text is very small in the image.
+
+The update text is not saved in the draft (the work in progress that the page remembers), so the field is empty when you come back.
+When the update field has text, the page asks before it closes or reloads, so an update is not lost by accident.
+The theme, font, weight, align, footer, icons, handles, backdrop, and box stay in the draft. A picture added with **Add a picture** is not saved in the draft.
+
+The page opens with a studio bar that shows the current handle.
+Five starter cards show inside the preview until the post has words: **New post**, **Behind the scenes**, **A small win**, **Question for you**, and **Link in bio**.
+One tap on a card fills the words and the whole look: theme, font, weight, align, backdrop, footer, and icons.
+
+### 2. Pick the look
+
+- **Canvas:** 1080 × 1920 (9:16). The 4:5 feed safe zone is 1080 × 1350, centered. The top and bottom 285 px show only in a story. Text stays inside the safe zone, with 88 px side padding and 92 px top and bottom padding. The guide (the outline on screen that shows the safe zone) dims the top and bottom areas. The saved files have no guide.
+- **Themes:** Night, Paper, Moss, Sun, Plum, and Remembrance.
+- **Letter style:** three fonts already on your device, bold or regular weight, and left or center align.
+- **Small label:** up to 28 characters, drawn above the update text in the top part of the safe zone.
+- **Highlight words:** up to 40 characters, drawn in the theme accent colour within each line.
+- **Footer:** up to 60 characters. You can add one or more platform icons: Instagram, TikTok, X, Threads, Facebook, Bluesky, GitHub, Twitch, YouTube, Snapchat, LinkedIn, and Website. Tap the buttons to pick several, or **None** to clear them. The icons draw in the theme accent colour before the footer text, or alone. The icons live in the page, so the tool makes no new request.
+- **Different handles:** each selected icon can have its own handle. Tick **Use a different handle for an icon** to show a field for each selected icon. An empty field uses the footer text. A handle can be up to 40 characters. An icon with its own handle draws as its own icon and handle pair after the icons that share the footer. The footer wraps to more lines when it does not fit on one line.
+- **Backdrop (the background behind your words):** Clean, Soft glow, Paper grain, or Soft edge. The glow, grain, and edge draw on the canvas and stay in the saved PNG files.
+
+### 3. Add a picture (optional)
+
+**Add a picture** opens the file picker (the window that lets you choose a file). **Change picture** or **Remove picture** replaces or clears it.
+A picture file (JPEG, PNG, WebP, or another common type) up to 20 MB shows whole in a rounded box above the words, inside the 4:5 safe zone.
+The box takes up to 58% of the safe zone height, keeps the picture's shape, and is centered.
+The words keep a minimum size of 34 px on the canvas. When the words are long, the box shrinks first, down to 22% of the safe zone height.
+If the words still do not fit at the smallest box, they shrink more, and the editor shows its small-text note.
+
+The picture shows in the preview, the shelf picture, the Share story image, and both PNG downloads.
+It is never uploaded. It is not saved in the draft, My look, or the shelf. A starter card or an opened shelf post clears it.
+
+### 4. Add a watermark (optional)
+
+A watermark is a small mark or logo laid over the picture.
+**Add watermark** opens the file picker. **Change watermark** or **Remove watermark** replaces or clears it.
+An image file up to 5 MB draws as a layer over the background in the corner you pick: Top left, Top right, Bottom left, or Bottom right. It sits inside the 4:5 safe zone, so it shows in the story and the feed post.
+The mark draws after the backdrop and behind the picture, the words, the small label, and the footer, so the words stay on top.
+Size is Small, Medium, or Large. Opacity (how see-through it is) runs from 10% to 100%.
+The mark is never uploaded. It stays in this browser in local storage (`localStorage`) under `storyline-watermark-v1`. The corner, size, and opacity stay in the draft and My look.
+
+### 5. Preview and save
+
+The **Story / Feed 4:5** switch under the frame changes only the preview. **Story** shows the 9:16 canvas with the guide and phone context. **Feed** shows the 4:5 crop without the guide or the phone context.
+The bottom edge of the 4:5 box is also a drag control. Drag it down for Feed or up for Story, or tap it to switch.
+The guide draws a soft outline, a small `4:5` label, and a drag control instead of a labelled box. A **Grid** button adds a rule-of-thirds grid (a grid that divides the picture into thirds to help place things). A **Zoom 2×** button doubles the preview.
+Tap the small label, the footer, or the watermark in the preview to open its settings.
+
+My look saves the theme, type, footer, handles, icons, backdrop, and watermark settings in `localStorage` under `storyline-look-v1`. My look can apply it again.
+**Keep this post**, the download buttons, and the Share button add the post to **Your shelf**. The shelf is a local row of up to six recent posts, each with a small picture, the words, and the look. Tap a shelf card to open it in the editor, or use **Remove** or **Clear shelf**. The shelf stays in `localStorage` under `storyline-posts-v1`.
+
+On a desktop or wide screen, the preview stays in view beside the editor.
+On phones, the editor has three tabs: **Words**, **Look**, and **More**. A row of recent shelf thumbnails sits above them. The workspace keeps two columns on phones as on desktop: editor on the left, preview on the right. The field pairs and download buttons also stay in two columns at every width.
+
+The **9:16 PNG** is the full picture. The **4:5 PNG** is the middle part only: it starts 285 pixels from the top and ends at 1635 pixels.
+On a phone browser that can share files, a **Share 9:16 PNG** button opens the phone's Share menu with the story image. That makes it easy to save to Photos. Browsers that cannot share files hide that button, and the Download buttons stay as the fallback. If the browser stops the Share menu from opening, the story image downloads instead. Closing the Share menu does nothing.
+
+### 6. The bottom dock
+
+At the bottom of the page is a bar fixed at the bottom of the screen (the dock). A small round tip button sits above the deadline banner. The banner script from `banner.jao.life` adds the strip under it. The tip dialog script from `tip.jao.life` loads only on the first tap of the card.
+The page keeps clear space at the end for the dock. The service worker clears the banner's saved hide choice at the start of each visit, so the strip shows again.
+The draft stays in this browser only, in local storage (`localStorage`).
 
 ## Share card
 
 <img src="https://media.jao.life/storyline/og.png" width="520" alt="The share card for the page">
 
-This is `storyline/og.png` in the `media` repo, 1200 × 630. It is the image that other sites show when a link to storyline.jao.life is shared.
+This is `storyline/og.png` in the `media` repo, 1200 × 630. It is the picture that other sites show when a link to storyline.jao.life is shared.
 
 ## Files
 
 - `index.html` — the page.
-- `storyline.js` — draws the update on the canvas, fits the text, draws the picture and watermark, saves the draft settings and makes the PNG files.
-- `sw.js` — keeps the page, its script, the shared stylesheet and the shared helper script for offline use, and clears the banner's saved hide choice. The page shows the work in progress notice under the header and in the footer. The cache is named `storyline-v17`; change that name when the page changes in a way the old copy must not keep. The page loads the shared stylesheet as `kernel.css?v=11`; raise that number when a new look must show at once.
-- `404.html` — the not-found page, which links back to `jao.life`, Updates and the privacy policy.
-- `manifest.webmanifest` — the name, colours, app icons and screenshots used when the page is added to a home screen.
-- `CNAME` — the subdomain name for GitHub Pages.
+- `storyline.js` — draws the update on the canvas, fits the text, draws the picture and watermark, saves the draft settings, and makes the PNG files.
+- `sw.js` — keeps the page, its script, the shared style sheet, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v17`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=11`. The `?v=11` part is a version number. Raise it when a new look must show at once.
+- `404.html` — the not-found page. It links back to `jao.life`, Updates, and the privacy policy.
+- `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
+- `CNAME` — the file that holds the site's web address for GitHub Pages.
 
-The sites have no build step and no npm.
+The site has no build step and no ready-made code packages.
