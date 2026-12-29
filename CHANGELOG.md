@@ -4,6 +4,12 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-29
 
+### 05:00 ET
+
+- Remove the 500-character limit on the update text. The field no longer stops at 500 characters, pasted text stays whole, and an opened shelf post or starter card keeps its full text. The counter shows the number of characters, such as `600 characters`, in place of `x / 500`. The words still shrink to fit the 4:5 safe zone. Update the README and bump the cache to `storyline-v20`.
+
+## 2026-12-29
+
 ### 00:57 ET
 
 - Load the shared style sheet as `kernel.css?v=13`, so the banner text colors show at once. Bump the cache to `storyline-v19` and update the README.

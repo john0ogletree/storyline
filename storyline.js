@@ -22,7 +22,6 @@
   const LINE_HEIGHT = 1.16;
   const MIN_SIZE = 1;
   const MAX_SIZE = 150;
-  const MAX_LEN = 500;
   // Text under this size on the 1080-wide canvas shows under 12 px on a
   // 390 px wide phone, so it is hard to read in the image.
   const READABLE_SIZE = 34;
@@ -596,7 +595,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   }
 
   // Pick the largest font size where all the text fits the box. The update has
-  // a limit of MAX_LEN characters, and the size still shrinks from MAX_SIZE
+  // no character limit, and the size still shrinks from MAX_SIZE
   // down to 1 px to fit every line. Very many line breaks can need less than
   // 1 px; the line height then scales down below 1 px and every line is still
   // kept inside the box.
@@ -1092,8 +1091,8 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     storyBtn.disabled = !hasText;
     feedBtn.disabled = !hasText;
     keepBtn.disabled = !hasText;
-    updateText.maxLength = MAX_LEN;
-    countEl.textContent = state.text.length + " / " + MAX_LEN;
+    const chars = state.text.length;
+    countEl.textContent = chars + (chars === 1 ? " character" : " characters");
     smallNote.hidden = !(fitSize !== null && fitSize < READABLE_SIZE);
   }
 
@@ -1291,7 +1290,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
 
   function openPost(post) {
     clearPicture();
-    state.text = String(post.text || "").slice(0, MAX_LEN);
+    state.text = String(post.text || "");
     state.kicker = post.kicker;
     state.highlight = post.highlight;
     applyLook(post);
@@ -1336,7 +1335,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     const template = TEMPLATES[key];
     if (!template) return;
     clearPicture();
-    state.text = template.text.slice(0, MAX_LEN);
+    state.text = template.text;
     state.kicker = template.kicker;
     state.highlight = template.highlight;
     applyLook(template);
@@ -1552,8 +1551,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   });
 
   updateText.addEventListener("input", () => {
-    state.text = updateText.value.slice(0, MAX_LEN);
-    if (updateText.value !== state.text) updateText.value = state.text;
+    state.text = updateText.value;
     refresh();
   });
 

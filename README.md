@@ -49,7 +49,7 @@ A service worker keeps the page, its script, the shared style sheet, and the sha
 
 ### 1. Write the update
 
-The update has a limit of 500 characters (letters, spaces, and symbols). The counter shows how many you have used.
+The update has no character limit, so a pasted post stays whole. The counter shows how many characters the update has.
 No line is cut. The text starts at 150 px and shrinks until all of it fits the safe zone. It can shrink below 1 px if there are very many line breaks.
 When the fitted text is under 34 px on the 1080-wide canvas, about 12 px on a 390 px wide phone, a short note under the update field says the text is very small in the image.
 
@@ -124,7 +124,7 @@ This is `storyline/og.png` in the `media` repo, 1200 × 630. It is the picture t
 
 - `index.html` — the page.
 - `storyline.js` — draws the update on the canvas, fits the text, draws the picture and watermark, saves the draft settings, and makes the PNG files.
-- `sw.js` — keeps the page, its script, the shared style sheet, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v19`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=13`. The `?v=13` part is a version number. Raise it when a new look must show at once.
+- `sw.js` — keeps the page, its script, the shared style sheet, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v20`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=13`. The `?v=13` part is a version number. Raise it when a new look must show at once.
 - `404.html` — the not-found page. It links back to `jao.life`, Updates, and the privacy policy.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 - `CNAME` — the file that holds the site's web address for GitHub Pages.
