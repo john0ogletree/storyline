@@ -11,10 +11,6 @@
   const SAFE_BOTTOM = SAFE_TOP + SAFE_H;
   const PAD_X = 88;
   const PAD_Y = 92;
-  const FOOTER_MAX = 60;
-  const HANDLE_MAX = 40;
-  const KICKER_MAX = 28;
-  const HIGHLIGHT_MAX = 40;
   const STORAGE_KEY = "storyline-draft-v1";
   const LOOK_KEY = "storyline-look-v1";
   const POSTS_KEY = "storyline-posts-v1";
@@ -283,7 +279,7 @@
     if (Array.isArray(raw.platforms)) platforms = PLATFORM_ORDER.filter((key) => raw.platforms.includes(key));
     else if (typeof raw.platform === "string" && PLATFORM_ORDER.includes(raw.platform)) platforms = [raw.platform];
     const look = {
-      footer: typeof raw.footer === "string" ? raw.footer.slice(0, FOOTER_MAX) : "",
+      footer: typeof raw.footer === "string" ? raw.footer : "",
       platforms: platforms,
       useHandles: !!raw.useHandles,
       handles: {},
@@ -298,7 +294,7 @@
     };
     if (raw.handles && typeof raw.handles === "object") {
       for (const key of PLATFORM_ORDER) {
-        if (typeof raw.handles[key] === "string") look.handles[key] = raw.handles[key].slice(0, HANDLE_MAX);
+        if (typeof raw.handles[key] === "string") look.handles[key] = raw.handles[key];
       }
     }
     return look;
@@ -327,8 +323,8 @@
       ...cleanLook(raw),
       id: typeof raw.id === "string" ? raw.id : "post-" + Date.now(),
       text: raw.text,
-      kicker: typeof raw.kicker === "string" ? raw.kicker.slice(0, KICKER_MAX) : "",
-      highlight: typeof raw.highlight === "string" ? raw.highlight.slice(0, HIGHLIGHT_MAX) : "",
+      kicker: typeof raw.kicker === "string" ? raw.kicker : "",
+      highlight: typeof raw.highlight === "string" ? raw.highlight : "",
       thumb: typeof raw.thumb === "string" && raw.thumb.indexOf("data:image/") === 0 ? raw.thumb : ""
     };
   }
@@ -522,13 +518,12 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     input.id = "handle-" + key;
     input.type = "text";
     input.className = "font-inherit color-inherit focus-visible-outline-3 focus-visible-outline-offset-1 w-full p-12px-13px border-1 rounded-5 bg-surface-2-2 text-text text-16px-2 leading-1-45-3 min-h-48px placeholder-color-muted placeholder-opacity-0-82 focus-border-color-accent focus-outline-3 focus-outline-offset-2";
-    input.maxLength = HANDLE_MAX;
     input.placeholder = "Same as footer";
     input.autocomplete = "off";
     input.value = state.handles[key] || "";
     input.setAttribute("aria-describedby", "handlesHint");
     input.addEventListener("input", () => {
-      state.handles[key] = input.value.slice(0, HANDLE_MAX);
+      state.handles[key] = input.value;
       refresh();
     });
     field.append(label, input);
@@ -658,7 +653,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     const shared = [];
     const own = [];
     for (const key of activePlatforms()) {
-      const name = state.useHandles ? (state.handles[key] || "").replace(/\s+/g, " ").trim().slice(0, HANDLE_MAX) : "";
+      const name = state.useHandles ? (state.handles[key] || "").replace(/\s+/g, " ").trim() : "";
       if (name) own.push({ icons: [key], text: name });
       else shared.push(key);
     }
@@ -1556,12 +1551,12 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   });
 
   kickerInput.addEventListener("input", () => {
-    state.kicker = kickerInput.value.slice(0, KICKER_MAX);
+    state.kicker = kickerInput.value;
     refresh();
   });
 
   highlightInput.addEventListener("input", () => {
-    state.highlight = highlightInput.value.slice(0, HIGHLIGHT_MAX);
+    state.highlight = highlightInput.value;
     refresh();
   });
 
@@ -1679,7 +1674,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   });
 
   footerInput.addEventListener("input", () => {
-    state.footer = footerInput.value.slice(0, FOOTER_MAX);
+    state.footer = footerInput.value;
     refresh();
   });
 

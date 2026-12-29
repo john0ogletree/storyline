@@ -4,6 +4,12 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-29
 
+### 05:08 ET
+
+- Remove the rest of the character limits: the small label, highlight words, footer and per-icon handles. The fields take any length, pasted text stays whole, and saved looks and shelf posts keep their full text. The small label still shrinks to fit the width, and the footer wraps to more lines. Update the README and bump the cache to `storyline-v21`.
+
+## 2026-12-29
+
 ### 05:00 ET
 
 - Remove the 500-character limit on the update text. The field no longer stops at 500 characters, pasted text stays whole, and an opened shelf post or starter card keeps its full text. The counter shows the number of characters, such as `600 characters`, in place of `x / 500`. The words still shrink to fit the 4:5 safe zone. Update the README and bump the cache to `storyline-v20`.

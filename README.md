@@ -66,10 +66,10 @@ One tap on a card fills the words and the whole look: theme, font, weight, align
 - **Canvas:** 1080 × 1920 (9:16). The 4:5 feed safe zone is 1080 × 1350, centered. The top and bottom 285 px show only in a story. Text stays inside the safe zone, with 88 px side padding and 92 px top and bottom padding. The guide (the outline on screen that shows the safe zone) dims the top and bottom areas. The saved files have no guide.
 - **Themes:** Night, Paper, Moss, Sun, Plum, and Remembrance.
 - **Letter style:** three fonts already on your device, bold or regular weight, and left or center align.
-- **Small label:** up to 28 characters, drawn above the update text in the top part of the safe zone.
-- **Highlight words:** up to 40 characters, drawn in the theme accent colour within each line.
-- **Footer:** up to 60 characters. You can add one or more platform icons: Instagram, TikTok, X, Threads, Facebook, Bluesky, GitHub, Twitch, YouTube, Snapchat, LinkedIn, and Website. Tap the buttons to pick several, or **None** to clear them. The icons draw in the theme accent colour before the footer text, or alone. The icons live in the page, so the tool makes no new request.
-- **Different handles:** each selected icon can have its own handle. Tick **Use a different handle for an icon** to show a field for each selected icon. An empty field uses the footer text. A handle can be up to 40 characters. An icon with its own handle draws as its own icon and handle pair after the icons that share the footer. The footer wraps to more lines when it does not fit on one line.
+- **Small label:** drawn above the update text in the top part of the safe zone. It shrinks to fit the width.
+- **Highlight words:** drawn in the theme accent colour within each line.
+- **Footer:** You can add one or more platform icons: Instagram, TikTok, X, Threads, Facebook, Bluesky, GitHub, Twitch, YouTube, Snapchat, LinkedIn, and Website. Tap the buttons to pick several, or **None** to clear them. The icons draw in the theme accent colour before the footer text, or alone. The icons live in the page, so the tool makes no new request.
+- **Different handles:** each selected icon can have its own handle. Tick **Use a different handle for an icon** to show a field for each selected icon. An empty field uses the footer text. An icon with its own handle draws as its own icon and handle pair after the icons that share the footer. The footer wraps to more lines when it does not fit on one line.
 - **Backdrop (the background behind your words):** Clean, Soft glow, Paper grain, or Soft edge. The glow, grain, and edge draw on the canvas and stay in the saved PNG files.
 
 ### 3. Add a picture (optional)
@@ -124,7 +124,7 @@ This is `storyline/og.png` in the `media` repo, 1200 × 630. It is the picture t
 
 - `index.html` — the page.
 - `storyline.js` — draws the update on the canvas, fits the text, draws the picture and watermark, saves the draft settings, and makes the PNG files.
-- `sw.js` — keeps the page, its script, the shared style sheet, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v20`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=13`. The `?v=13` part is a version number. Raise it when a new look must show at once.
+- `sw.js` — keeps the page, its script, the shared style sheet, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v21`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=13`. The `?v=13` part is a version number. Raise it when a new look must show at once.
 - `404.html` — the not-found page. It links back to `jao.life`, Updates, and the privacy policy.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 - `CNAME` — the file that holds the site's web address for GitHub Pages.
