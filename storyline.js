@@ -206,8 +206,8 @@
 
   const canvas = document.getElementById("preview");
   const ctx = canvas.getContext("2d");
-  const editorEl = document.querySelector(".editor");
-  const previewEl = document.querySelector(".preview");
+  const editorEl = document.querySelector("[data-editor]");
+  const previewEl = document.querySelector("[data-preview-panel]");
   const stageEl = document.getElementById("stage");
   const updateText = document.getElementById("updateText");
   const kickerInput = document.getElementById("kickerText");
@@ -244,8 +244,10 @@
   const zoomToggle = document.getElementById("zoomToggle");
   const gridOverlay = document.getElementById("gridOverlay");
   const safeHandle = document.getElementById("safeHandle");
+  const safeGrip = safeHandle.querySelector("[data-safe-grip]");
+  const contextLayerEl = document.querySelector("[data-context-layer]");
   const starterOverlay = document.getElementById("starterOverlay");
-  const tabsEl = document.querySelector(".editor-tabs");
+  const tabsEl = document.querySelector("[data-editor-tabs]");
   const shelfChips = document.getElementById("shelfChips");
   const handleInputs = {};
 
@@ -364,30 +366,31 @@
   // Picture control. It shows in the editor below the footer field. The
   // picture fills the frame behind the words and never leaves this browser.
   const pictureControl = document.createElement("div");
-  pictureControl.className = "control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0";
+  pictureControl.className = "display-grid gap-6px-2 min-w-0 grid-cols-minmax-0-1fr focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px";
   pictureControl.dataset.panel = "words";
+  pictureControl.className += " display-none-2";
   const pictureHead = document.createElement("div");
-  pictureHead.className = "control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
+  pictureHead.className = "items-center-2 gap-8px-2 flex-wrap-wrap focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
   const pictureLabel = document.createElement("span");
-  pictureLabel.className = "control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
+  pictureLabel.className = "color-var-text font-var-jao-font-display text-14px weight-700 tracking-0-005em leading-1-25 focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
   pictureLabel.id = "pictureLabel";
   pictureLabel.textContent = "Picture";
   const pictureNameEl = document.createElement("span");
-  pictureNameEl.className = "control-note focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px";
+  pictureNameEl.className = "padding-2px-8px rounded-999px bg-var-surface-2 color-var-muted text-12px-2 weight-600 leading-1-3 focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px";
   pictureNameEl.id = "pictureName";
   pictureNameEl.textContent = "None";
   pictureHead.append(pictureLabel, pictureNameEl);
   const pictureRow = document.createElement("div");
-  pictureRow.className = "look-row";
+  pictureRow.className = "display-flex flex-wrap-wrap items-center-2 gap-8px-2";
   const choosePictureBtn = document.createElement("button");
   choosePictureBtn.type = "button";
-  choosePictureBtn.className = "ghost-btn";
+  choosePictureBtn.className = "outline-2px-solid-var-accent-focus-visible outline-offset-2px-focus-visible display-inline-flex items-center-2 justify-center min-h-44px-2 padding-0-14px border-1px-solid-var-border-strong-2 rounded-10px-2 bg-var-surface-2 color-var-text font-inherit text-13px-2 weight-650 leading-1 cursor-pointer transition-border-color-0-15s-ease-background-35ac border-color-var-text-hover-not-disabled transform-scale-0-98-active-not-disabled opacity-0-45-disabled cursor-not-allowed-disabled transition-none border-1-5px-solid-var-border-strong rounded-999px bg-transparent transition-border-color-0-15s-ease-background-327c bg-var-text-hover-not-disabled color-var-surface-hover-not-disabled";
   choosePictureBtn.id = "choosePicture";
   choosePictureBtn.textContent = "Add a picture";
   choosePictureBtn.setAttribute("aria-describedby", "pictureHint");
   const removePictureBtn = document.createElement("button");
   removePictureBtn.type = "button";
-  removePictureBtn.className = "ghost-btn";
+  removePictureBtn.className = "outline-2px-solid-var-accent-focus-visible outline-offset-2px-focus-visible display-inline-flex items-center-2 justify-center min-h-44px-2 padding-0-14px border-1px-solid-var-border-strong-2 rounded-10px-2 bg-var-surface-2 color-var-text font-inherit text-13px-2 weight-650 leading-1 cursor-pointer transition-border-color-0-15s-ease-background-35ac border-color-var-text-hover-not-disabled transform-scale-0-98-active-not-disabled opacity-0-45-disabled cursor-not-allowed-disabled transition-none border-1-5px-solid-var-border-strong rounded-999px bg-transparent transition-border-color-0-15s-ease-background-327c bg-var-text-hover-not-disabled color-var-surface-hover-not-disabled";
   removePictureBtn.id = "removePicture";
   removePictureBtn.textContent = "Remove picture";
   removePictureBtn.disabled = true;
@@ -398,11 +401,11 @@
   pictureInput.accept = "image/*";
   pictureInput.hidden = true;
   const pictureHint = document.createElement("p");
-  pictureHint.className = "hint focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-4";
+  pictureHint.className = "margin-0 color-var-muted text-12px-2 leading-1-35 focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-4";
   pictureHint.id = "pictureHint";
   pictureHint.textContent = "The picture shows whole in a box above the words, inside the safe zone. It gets smaller when the words are long, so the words stay readable. It stays on this device and is not saved in the draft or shelf.";
   pictureControl.append(pictureHead, pictureRow, pictureInput, pictureHint);
-  const keepRow = keepBtn.closest(".look-row");
+  const keepRow = keepBtn.parentElement;
   if (keepRow) keepRow.before(pictureControl);
 
   // Watermark control. A small mark that draws on the background, behind the
@@ -410,30 +413,31 @@
   // zone, so it shows in the story and the feed post. It stays on this device
   // and is saved for next time.
   const watermarkControl = document.createElement("div");
-  watermarkControl.className = "control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0";
+  watermarkControl.className = "display-grid gap-6px-2 min-w-0 grid-cols-minmax-0-1fr focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px";
   watermarkControl.dataset.panel = "look";
+  watermarkControl.className += " display-none-2";
   const watermarkHead = document.createElement("div");
-  watermarkHead.className = "control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
+  watermarkHead.className = "items-center-2 gap-8px-2 flex-wrap-wrap focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
   const watermarkLabel = document.createElement("span");
-  watermarkLabel.className = "control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
+  watermarkLabel.className = "color-var-text font-var-jao-font-display text-14px weight-700 tracking-0-005em leading-1-25 focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
   watermarkLabel.id = "watermarkLabel";
   watermarkLabel.textContent = "Watermark";
   const watermarkNameEl = document.createElement("span");
-  watermarkNameEl.className = "control-note focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px";
+  watermarkNameEl.className = "padding-2px-8px rounded-999px bg-var-surface-2 color-var-muted text-12px-2 weight-600 leading-1-3 focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px";
   watermarkNameEl.id = "watermarkName";
   watermarkNameEl.textContent = "None";
   watermarkHead.append(watermarkLabel, watermarkNameEl);
   const watermarkRow = document.createElement("div");
-  watermarkRow.className = "look-row";
+  watermarkRow.className = "display-flex flex-wrap-wrap items-center-2 gap-8px-2";
   const chooseWatermarkBtn = document.createElement("button");
   chooseWatermarkBtn.type = "button";
-  chooseWatermarkBtn.className = "ghost-btn";
+  chooseWatermarkBtn.className = "outline-2px-solid-var-accent-focus-visible outline-offset-2px-focus-visible display-inline-flex items-center-2 justify-center min-h-44px-2 padding-0-14px border-1px-solid-var-border-strong-2 rounded-10px-2 bg-var-surface-2 color-var-text font-inherit text-13px-2 weight-650 leading-1 cursor-pointer transition-border-color-0-15s-ease-background-35ac border-color-var-text-hover-not-disabled transform-scale-0-98-active-not-disabled opacity-0-45-disabled cursor-not-allowed-disabled transition-none border-1-5px-solid-var-border-strong rounded-999px bg-transparent transition-border-color-0-15s-ease-background-327c bg-var-text-hover-not-disabled color-var-surface-hover-not-disabled";
   chooseWatermarkBtn.id = "chooseWatermark";
   chooseWatermarkBtn.textContent = "Add watermark";
   chooseWatermarkBtn.setAttribute("aria-describedby", "watermarkHint");
   const removeWatermarkBtn = document.createElement("button");
   removeWatermarkBtn.type = "button";
-  removeWatermarkBtn.className = "ghost-btn";
+  removeWatermarkBtn.className = "outline-2px-solid-var-accent-focus-visible outline-offset-2px-focus-visible display-inline-flex items-center-2 justify-center min-h-44px-2 padding-0-14px border-1px-solid-var-border-strong-2 rounded-10px-2 bg-var-surface-2 color-var-text font-inherit text-13px-2 weight-650 leading-1 cursor-pointer transition-border-color-0-15s-ease-background-35ac border-color-var-text-hover-not-disabled transform-scale-0-98-active-not-disabled opacity-0-45-disabled cursor-not-allowed-disabled transition-none border-1-5px-solid-var-border-strong rounded-999px bg-transparent transition-border-color-0-15s-ease-background-327c bg-var-text-hover-not-disabled color-var-surface-hover-not-disabled";
   removeWatermarkBtn.id = "removeWatermark";
   removeWatermarkBtn.textContent = "Remove watermark";
   removeWatermarkBtn.disabled = true;
@@ -444,13 +448,13 @@
   watermarkInput.accept = "image/*";
   watermarkInput.hidden = true;
 
-  const WATERMARK_SEG_GROUP = "segmented focus-visible-outline-3 focus-visible-outline-offset-1 inline-flex flex-wrap gap-3 w-fit-content p-3px border-1 rounded-11px bg-surface-2-2";
-  const WATERMARK_SEG_BTN = "seg font-inherit color-inherit tap-transparent focus-visible-outline-3 focus-visible-outline-offset-1 min-h-44px p-0-12px border-0 rounded-8px bg-clear color-muted-12 text-13px weight-650-9 leading-close whitespace-nowrap cursor-pointer transition-background-color-0-15s-ease-color-dd6b aria-pressed-true-bg-accent aria-pressed-true-color-accent-ink";
+  const WATERMARK_SEG_GROUP = "display-inline-flex flex-wrap-wrap gap-3px-2 width-fit-content max-w-100 padding-3px border-1px-solid-var-border rounded-18px bg-var-surface-2 focus-visible-outline-3 focus-visible-outline-offset-1 inline-flex flex-wrap gap-3 w-fit-content p-3px border-1 rounded-11px bg-surface-2-2";
+  const WATERMARK_SEG_BTN = "weight-700-pressed-true min-h-44px-2 padding-0-13px border-0-2 rounded-999px bg-transparent color-var-muted text-13px-2 weight-650 leading-1 whitespace-nowrap-2 cursor-pointer transition-background-color-0-15s-ease-color-0-497f color-var-text-hover bg-var-pill-on-pressed-true color-var-pill-on-ink-pressed-true shadow-none-pressed-true transition-none font-inherit color-inherit tap-transparent focus-visible-outline-3 focus-visible-outline-offset-1 min-h-44px p-0-12px border-0 rounded-8px bg-clear color-muted-12 text-13px weight-650-9 leading-close whitespace-nowrap transition-background-color-0-15s-ease-color-dd6b aria-pressed-true-bg-accent aria-pressed-true-color-accent-ink";
   function watermarkGroup(labelText, setName, options) {
     const field = document.createElement("div");
-    field.className = "control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0";
+    field.className = "display-grid gap-6px-2 min-w-0 grid-cols-minmax-0-1fr focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px";
     const label = document.createElement("span");
-    label.className = "control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
+    label.className = "color-var-text font-var-jao-font-display text-14px weight-700 tracking-0-005em leading-1-25 focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
     label.textContent = labelText;
     const group = document.createElement("div");
     group.className = WATERMARK_SEG_GROUP;
@@ -470,21 +474,21 @@
     return field;
   }
   const watermarkOptions = document.createElement("div");
-  watermarkOptions.className = "field-pair";
+  watermarkOptions.className = "display-grid grid-cols-repeat-2-minmax-0-1fr gap-12px-2 gap-clamp-8px-1vw-12px";
   watermarkOptions.append(
     watermarkGroup("Corner", "watermarkPos", [["top-left", "Top left"], ["top-right", "Top right"], ["bottom-left", "Bottom left"], ["bottom-right", "Bottom right"]]),
     watermarkGroup("Size", "watermarkSize", [["small", "Small"], ["medium", "Medium"], ["large", "Large"]])
   );
   const watermarkOpacityField = document.createElement("div");
-  watermarkOpacityField.className = "control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0";
+  watermarkOpacityField.className = "display-grid gap-6px-2 min-w-0 grid-cols-minmax-0-1fr focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px";
   const watermarkOpacityHead = document.createElement("div");
-  watermarkOpacityHead.className = "control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
+  watermarkOpacityHead.className = "items-center-2 gap-8px-2 flex-wrap-wrap focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
   const watermarkOpacityLabel = document.createElement("label");
-  watermarkOpacityLabel.className = "control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
+  watermarkOpacityLabel.className = "color-var-text font-var-jao-font-display text-14px weight-700 tracking-0-005em leading-1-25 focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
   watermarkOpacityLabel.htmlFor = "watermarkOpacity";
   watermarkOpacityLabel.textContent = "Opacity";
   const watermarkOpacityValue = document.createElement("span");
-  watermarkOpacityValue.className = "control-note focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px";
+  watermarkOpacityValue.className = "padding-2px-8px rounded-999px bg-var-surface-2 color-var-muted text-12px-2 weight-600 leading-1-3 focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px";
   watermarkOpacityValue.id = "watermarkOpacityValue";
   watermarkOpacityValue.textContent = "80%";
   watermarkOpacityHead.append(watermarkOpacityLabel, watermarkOpacityValue);
@@ -495,10 +499,10 @@
   watermarkOpacityInput.max = "100";
   watermarkOpacityInput.step = "5";
   watermarkOpacityInput.value = "80";
-  watermarkOpacityInput.className = "font-inherit color-inherit focus-visible-outline-3 focus-visible-outline-offset-1 w-full m-0 min-h-44px accent-color-accent";
+  watermarkOpacityInput.className = "accent-color-var-accent font-inherit color-inherit focus-visible-outline-3 focus-visible-outline-offset-1 w-full m-0 min-h-44px";
   watermarkOpacityField.append(watermarkOpacityHead, watermarkOpacityInput);
   const watermarkHint = document.createElement("p");
-  watermarkHint.className = "hint focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-4";
+  watermarkHint.className = "margin-0 color-var-muted text-12px-2 leading-1-35 focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-4";
   watermarkHint.id = "watermarkHint";
 watermarkHint.textContent = "The mark draws on the background, behind the words, in the corner you pick. It sits inside the 4:5 safe zone, so it shows in the story and the feed post. It stays on this device and is saved for next time.";
   watermarkControl.append(watermarkHead, watermarkRow, watermarkOptions, watermarkOpacityField, watermarkInput, watermarkHint);
@@ -508,16 +512,16 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   // icons when the Different username box is on.
   for (const key of PLATFORM_ORDER) {
     const field = document.createElement("div");
-    field.className = "field focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0 hidden-display-none";
+    field.className = "display-grid gap-6px-2 min-w-0 grid-cols-minmax-0-1fr display-none-2 focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px hidden-display-none";
     field.hidden = true;
     const label = document.createElement("label");
-    label.className = "focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
+    label.className = "color-var-text font-var-jao-font-display text-14px weight-700 tracking-0-005em leading-1-25 focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
     label.htmlFor = "handle-" + key;
     label.textContent = PLATFORMS[key] + " handle";
     const input = document.createElement("input");
     input.id = "handle-" + key;
     input.type = "text";
-    input.className = "font-inherit color-inherit focus-visible-outline-3 focus-visible-outline-offset-1 w-full p-12px-13px border-1 rounded-5 bg-surface-2-2 text-text text-16px-2 leading-1-45-3 min-h-48px placeholder-color-muted placeholder-opacity-0-82 focus-border-color-accent focus-outline-3 focus-outline-offset-2";
+    input.className = "width-100 min-h-44px-2 margin-0 padding-9px-12px border-1-5px-solid-var-border-strong rounded-12px-2 bg-var-surface-2 color-var-text font-inherit text-16px leading-1-35 outline-none-2 transition-border-color-0-15s-ease-background-9c32 max-w-100 min-w-0 color-var-muted opacity-0-8 border-color-var-text bg-var-surface shadow-0-0-0-4px-var-accent-ring color-inherit focus-visible-outline-3 focus-visible-outline-offset-1 w-full p-12px-13px border-1 rounded-5 bg-surface-2-2 text-text text-16px-2 leading-1-45-3 min-h-48px placeholder-color-muted placeholder-opacity-0-82 focus-border-color-accent focus-outline-3 focus-outline-offset-2";
     input.placeholder = "Same as footer";
     input.autocomplete = "off";
     input.value = state.handles[key] || "";
@@ -1033,13 +1037,14 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     const feedPreview = previewMode === "feed";
     guideEl.hidden = !showGuide || feedPreview || zoomed;
     guideField.hidden = feedPreview;
-    stageEl.classList.toggle("stage-feed", feedPreview);
-    stageEl.classList.toggle("zoom-2", zoomed);
-    stageEl.classList.toggle("grid-on", showGrid);
+    for (const c of "aspect-4-5".split(" ")) stageEl.classList.toggle(c, feedPreview);
+    for (const c of "top-calc-100-24px-var-drag-shift-0px".split(" ")) safeHandle.classList.toggle(c, feedPreview);
+    for (const c of "position-absolute-2 top-50 left-50 width-100 height-auto transform-translate-50-50-scale-2".split(" ")) canvas.classList.toggle(c, zoomed);
+    if (contextLayerEl) contextLayerEl.hidden = feedPreview || zoomed;
     gridOverlay.hidden = !showGrid || zoomed;
     gridToggle.setAttribute("aria-pressed", String(showGrid));
     zoomToggle.setAttribute("aria-pressed", String(zoomed));
-    starterOverlay.hidden = state.text.trim().length > 0;
+    starterOverlay.hidden = state.text.trim().length > 0 || zoomed;
     canvas.setAttribute("aria-label", feedPreview
       ? "Preview of the 4:5 feed post. The text stays inside the safe zone."
       : "Preview of the update in a 9:16 story frame. The text stays inside the central 4:5 safe zone.");
@@ -1190,10 +1195,11 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       for (const post of shelf) {
         const chip = document.createElement("button");
         chip.type = "button";
-        chip.className = "shelf-chip";
+        chip.className = "flex-none width-44px height-44px padding-0 overflow-hidden-2 border-1px-solid-var-border-strong-2 rounded-10px-2 bg-var-surface-2 cursor-pointer transition-border-color-0-15s-ease-transform-0-7541 border-color-var-text-hover transform-scale-0-96-active outline-3px-solid-var-accent-focus-visible outline-offset-2px-focus-visible transition-none";
         chip.setAttribute("aria-label", "Open saved post: " + shelfTitle(post));
         if (post.thumb) {
           const img = document.createElement("img");
+          img.className = "display-block width-100 height-100 object-cover";
           img.alt = "";
           img.width = 44;
           img.height = 44;
@@ -1201,7 +1207,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
           chip.append(img);
         } else {
           const span = document.createElement("span");
-          span.className = "shelf-chip-empty";
+          span.className = "display-grid place-items-center width-100 height-100 color-var-muted text-12px-2 weight-700";
           span.textContent = "Aa";
           chip.append(span);
         }
@@ -1211,15 +1217,15 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     }
     for (const post of shelf) {
       const item = document.createElement("div");
-      item.className = "shelf-item";
+      item.className = "display-flex flex-none flex-dir-column width-120px snap-align-start width-118px";
       const card = document.createElement("button");
       card.type = "button";
-      card.className = "shelf-card";
+      card.className = "outline-2px-solid-var-accent-focus-visible outline-offset-2px-focus-visible display-flex flex-dir-column width-100 padding-0 overflow-hidden-2 border-1px-solid-var-border rounded-12px-2 bg-var-surface color-var-text font-inherit text-align-left cursor-pointer transition-border-color-0-15s-ease-transform-0-7541 border-color-var-border-strong-hover transform-scale-0-98-active transition-none rounded-14px-2 bg-var-surface-2 shadow-0-8px-18px-14px-rgba-20-20-10-0-45 transition-transform-0-16s-ease-border-color-0-01d4 transform-translatey-2px-hover border-color-var-text-hover shadow-0-12px-22px-14px-rgba-20-20-10-0-5-hover transform-none-hover";
       card.dataset.id = post.id;
       card.setAttribute("aria-label", "Open saved post: " + shelfTitle(post) + " in the " + THEMES[post.theme].name + " theme");
       if (post.thumb) {
         const img = document.createElement("img");
-        img.className = "shelf-thumb";
+        img.className = "display-block width-100 height-auto aspect-9-16-2 object-cover bg-0b0d0c-2 rounded-13px-13px-0-0";
         img.alt = "";
         img.width = 270;
         img.height = 480;
@@ -1227,13 +1233,13 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
         card.append(img);
       }
       const label = document.createElement("span");
-      label.className = "shelf-label";
+      label.className = "display-block padding-6px-8px overflow-hidden-2 text-12px-2 leading-1-3 color-var-muted whitespace-nowrap-2 text-overflow-ellipsis bg-var-surface leading-1-25";
       label.textContent = shelfTitle(post);
       card.append(label);
       card.addEventListener("click", () => openPost(post));
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.className = "shelf-remove";
+      remove.className = "outline-2px-solid-var-accent-focus-visible outline-offset-2px-focus-visible min-h-44px-2 padding-0 border-0-2 bg-transparent color-var-muted font-inherit text-12px-2 decoration-underline cursor-pointer color-var-text-hover";
       remove.textContent = "Remove";
       remove.setAttribute("aria-label", "Remove " + shelfTitle(post) + " from the shelf");
       remove.addEventListener("click", () => removePost(post.id));
@@ -1501,11 +1507,22 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   // Drag the edge of the 4:5 box, or tap the handle, to switch Story and Feed.
   let safeDrag = null;
   let suppressHandleClick = false;
+  let gripHover = false;
+  let gripDragOk = false;
+  let gripDragging = false;
+  const gripActiveClasses = "bg-var-accent width-52px".split(" ");
+  function syncGrip() {
+    if (!safeGrip) return;
+    const on = gripHover || gripDragOk || gripDragging;
+    for (const c of gripActiveClasses) safeGrip.classList.toggle(c, on);
+  }
+  safeHandle.addEventListener("pointerenter", () => { gripHover = true; syncGrip(); });
+  safeHandle.addEventListener("pointerleave", () => { gripHover = false; syncGrip(); });
   safeHandle.addEventListener("pointerdown", (event) => {
     const r = stageEl.getBoundingClientRect();
     safeDrag = { y: event.clientY, h: r.height, moved: false, mode: previewMode };
     try { safeHandle.setPointerCapture(event.pointerId); } catch (err) {}
-    stageEl.classList.add("dragging");
+    gripDragging = true; syncGrip();
   });
   safeHandle.addEventListener("pointermove", (event) => {
     if (!safeDrag) return;
@@ -1515,16 +1532,15 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     const shift = Math.max(-limit, Math.min(limit, dy));
     stageEl.style.setProperty("--drag-shift", shift + "px");
     const pass = safeDrag.mode === "story" ? dy > safeDrag.h * 0.16 : dy < -safeDrag.h * 0.16;
-    safeHandle.classList.toggle("drag-ok", pass);
+    gripDragOk = pass; syncGrip();
   });
   function endSafeDrag(event) {
     if (!safeDrag) return;
     const dy = event.clientY - safeDrag.y;
     const drag = safeDrag;
     safeDrag = null;
-    stageEl.classList.remove("dragging");
+    gripDragging = false; gripDragOk = false; syncGrip();
     stageEl.style.removeProperty("--drag-shift");
-    safeHandle.classList.remove("drag-ok");
     suppressHandleClick = drag.moved;
     if (!drag.moved || Math.abs(dy) < drag.h * 0.16) return;
     if (drag.mode === "story" && dy > 0) previewMode = "feed";
@@ -1535,9 +1551,8 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   safeHandle.addEventListener("pointerup", endSafeDrag);
   safeHandle.addEventListener("pointercancel", () => {
     safeDrag = null;
-    stageEl.classList.remove("dragging");
+    gripDragging = false; gripDragOk = false; syncGrip();
     stageEl.style.removeProperty("--drag-shift");
-    safeHandle.classList.remove("drag-ok");
   });
   safeHandle.addEventListener("click", () => {
     if (suppressHandleClick) { suppressHandleClick = false; return; }
@@ -1729,9 +1744,18 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
 
   // Show Share where the browser can share files. Elsewhere the Download
   // buttons stay, and the 9:16 Download keeps the main style.
+  const primaryClasses = "grid-col-1-1 min-h-58px-2 border-color-transparent rounded-999px bg-var-lime color-var-lime-ink shadow-0-14px-26px-16px-rgba-90-130-20-0-7".split(" ");
+  const primaryHoverClasses = "border-color-transparent bg-var-lime filter-brightness-1-04 shadow-0-16px-30px-16px-rgba-90-130-20-0-75".split(" ");
+  const primarySubClasses = "opacity-0-9-2".split(" ");
+  function setPrimary(btn, on) {
+    for (const c of primaryClasses) btn.classList.toggle(c, on);
+    for (const c of primaryHoverClasses) btn.classList.toggle(c, on);
+    const sub = btn.querySelector("[data-download-sub]");
+    if (sub) for (const c of primarySubClasses) sub.classList.toggle(c, on);
+  }
   shareBtn.hidden = !fileShare;
-  shareBtn.classList.toggle("primary", fileShare);
-  storyBtn.classList.toggle("primary", !fileShare);
+  setPrimary(shareBtn, fileShare);
+  setPrimary(storyBtn, !fileShare);
 
   syncInputs();
   drawScene(ctx);
@@ -1765,7 +1789,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   }
 
   // Keep the page end clear of the fixed dock and banner.
-  const dock = document.querySelector(".dock");
+  const dock = document.querySelector("[data-banner], [data-banner-host]");
   if (dock) {
     const GAP = 24;
     const fit = () => {

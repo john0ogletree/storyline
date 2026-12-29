@@ -4,6 +4,12 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-29
 
+### 18:23 ET
+
+- Replace the Storyline page classes with utility classes so the shared style sheet only has utilities. All page styles move to single-purpose utilities (in `migration/storyline.css` until merged into `kernel.css`). The script now uses data attributes for hooks, utility classes for the stage, zoom, drag, shelf and download states, and the shared footer, badge and work-in-progress notice follow the shared map. Bump the page cache to `storyline-v22`, `kernel.css?v=14` and `site.js?v=2`. Update the 404 page and README.
+
+## 2026-12-29
+
 ### 05:08 ET
 
 - Remove the rest of the character limits: the small label, highlight words, footer and per-icon handles. The fields take any length, pasted text stays whole, and saved looks and shelf posts keep their full text. The small label still shrinks to fit the width, and the footer wraps to more lines. Update the README and bump the cache to `storyline-v21`.
