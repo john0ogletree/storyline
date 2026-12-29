@@ -2,6 +2,12 @@
 
 Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-29
+
+### 00:45 ET
+
+- Load the shared style sheet as `kernel.css?v=12`, so the banner countdown on one line shows at once. Bump the cache to `storyline-v18` and update the README.
+
 ## 2026-12-27
 
 ### 09:50 ET
