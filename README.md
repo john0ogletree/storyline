@@ -37,7 +37,7 @@ There is no build step, no ready-made code packages, no cookies, no tracking, an
 The only requests to another site are for the shared style sheets, the shared helper script `site.js?v=1` from `john0ogletree.github.io/js`, the tab icon and home-screen icons from `john0ogletree.github.io/icon`, and install screenshots and share card from `john0ogletree.github.io/media`, the banner script from `john0ogletree.github.io/banner`, and the tip dialog from `john0ogletree.github.io/Tip` when someone taps the tip card.
 A strict content security policy allows only those scripts, the page's own script, worker and web manifest, styles written inside the page for the tip dialog, images from `john0ogletree.github.io/icon` and `john0ogletree.github.io/media` and pictures stored as text (data URLs), and one small line of code from the service worker that resets the banner.
 
-The footer has an About this site note, the Updated date, a **Share this page** button, and links to `jao.life`, Updates, and the privacy policy at `john0ogletree.github.io/privacy`.
+The footer has an About this site note, the Updated date, a **Share this page** button, and links to `john0ogletree.github.io/Link-in-bio`, Updates, and the privacy policy at `john0ogletree.github.io/privacy`.
 The shared helper script adds the **Auto**, **Light**, and **Dark** theme buttons. A visitor's theme choice stays in this browser only, in local storage (`localStorage`), and is never sent anywhere.
 
 The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/storyline/`. The share card is in the `media` repo at `john0ogletree.github.io/media/storyline/`.
@@ -124,8 +124,8 @@ This is `storyline/og.png` in the `media` repo, 1200 × 630. It is the picture t
 
 - `index.html` — the page.
 - `storyline.js` — draws the update on the canvas, fits the text, draws the picture and watermark, saves the draft settings, and makes the PNG files.
-- `sw.js` — keeps the page, its script, the shared style sheets, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v25`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=14` and its page style sheet as `storyline.css`. The `?v=14` part is a version number. Raise it when a new look must show at once.
-- `404.html` — the not-found page. It links back to `jao.life`, Updates, and the privacy policy.
+- `sw.js` — keeps the page, its script, the shared style sheets, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v26`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=14` and its page style sheet as `storyline.css`. The `?v=14` part is a version number. Raise it when a new look must show at once.
+- `404.html` — the not-found page. It links back to `john0ogletree.github.io/Link-in-bio`, Updates, and the privacy policy.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 
 The site has no build step and no ready-made code packages.
