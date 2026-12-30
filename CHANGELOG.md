@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-30
 
+### 16:31 ET
+
+- Move the install screenshots and share card into single-file repos, update links and manifest screenshots, and bump the page cache to `storyline-v27`.
+
 ### 14:38 ET
 
 - Update the remaining jao.life labels and description text to use the GitHub Pages addresses, and bump the saved copy to `storyline-v26`.
