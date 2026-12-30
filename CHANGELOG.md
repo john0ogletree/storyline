@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-30
 
+### 10:01 ET
+
+- Load the page style sheet `storyline.css` from `css.jao.life` after `kernel.css`, keep it in the service worker, and bump the saved copy to `storyline-v22`.
+
 ### 09:03 ET
 
 - Restore the regular Storyline page, class names, script hooks and cache name used with the regular style sheet.
