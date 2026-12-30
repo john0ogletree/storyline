@@ -364,16 +364,16 @@
   // Picture control. It shows in the editor below the footer field. The
   // picture fills the frame behind the words and never leaves this browser.
   const pictureControl = document.createElement("div");
-  pictureControl.className = "control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0";
+  pictureControl.className = "control";
   pictureControl.dataset.panel = "words";
   const pictureHead = document.createElement("div");
-  pictureHead.className = "control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
+  pictureHead.className = "control-head";
   const pictureLabel = document.createElement("span");
-  pictureLabel.className = "control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
+  pictureLabel.className = "control-label";
   pictureLabel.id = "pictureLabel";
   pictureLabel.textContent = "Picture";
   const pictureNameEl = document.createElement("span");
-  pictureNameEl.className = "control-note focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px";
+  pictureNameEl.className = "control-note";
   pictureNameEl.id = "pictureName";
   pictureNameEl.textContent = "None";
   pictureHead.append(pictureLabel, pictureNameEl);
@@ -398,7 +398,7 @@
   pictureInput.accept = "image/*";
   pictureInput.hidden = true;
   const pictureHint = document.createElement("p");
-  pictureHint.className = "hint focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-4";
+  pictureHint.className = "hint";
   pictureHint.id = "pictureHint";
   pictureHint.textContent = "The picture shows whole in a box above the words, inside the safe zone. It gets smaller when the words are long, so the words stay readable. It stays on this device and is not saved in the draft or shelf.";
   pictureControl.append(pictureHead, pictureRow, pictureInput, pictureHint);
@@ -410,16 +410,16 @@
   // zone, so it shows in the story and the feed post. It stays on this device
   // and is saved for next time.
   const watermarkControl = document.createElement("div");
-  watermarkControl.className = "control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0";
+  watermarkControl.className = "control";
   watermarkControl.dataset.panel = "look";
   const watermarkHead = document.createElement("div");
-  watermarkHead.className = "control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
+  watermarkHead.className = "control-head";
   const watermarkLabel = document.createElement("span");
-  watermarkLabel.className = "control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
+  watermarkLabel.className = "control-label";
   watermarkLabel.id = "watermarkLabel";
   watermarkLabel.textContent = "Watermark";
   const watermarkNameEl = document.createElement("span");
-  watermarkNameEl.className = "control-note focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px";
+  watermarkNameEl.className = "control-note";
   watermarkNameEl.id = "watermarkName";
   watermarkNameEl.textContent = "None";
   watermarkHead.append(watermarkLabel, watermarkNameEl);
@@ -444,13 +444,13 @@
   watermarkInput.accept = "image/*";
   watermarkInput.hidden = true;
 
-  const WATERMARK_SEG_GROUP = "segmented focus-visible-outline-3 focus-visible-outline-offset-1 inline-flex flex-wrap gap-3 w-fit-content p-3px border-1 rounded-11px bg-surface-2-2";
-  const WATERMARK_SEG_BTN = "seg font-inherit color-inherit tap-transparent focus-visible-outline-3 focus-visible-outline-offset-1 min-h-44px p-0-12px border-0 rounded-8px bg-clear color-muted-12 text-13px weight-650-9 leading-close whitespace-nowrap cursor-pointer transition-background-color-0-15s-ease-color-dd6b aria-pressed-true-bg-accent aria-pressed-true-color-accent-ink";
+  const WATERMARK_SEG_GROUP = "segmented";
+  const WATERMARK_SEG_BTN = "seg";
   function watermarkGroup(labelText, setName, options) {
     const field = document.createElement("div");
-    field.className = "control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0";
+    field.className = "control";
     const label = document.createElement("span");
-    label.className = "control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
+    label.className = "control-label";
     label.textContent = labelText;
     const group = document.createElement("div");
     group.className = WATERMARK_SEG_GROUP;
@@ -476,15 +476,15 @@
     watermarkGroup("Size", "watermarkSize", [["small", "Small"], ["medium", "Medium"], ["large", "Large"]])
   );
   const watermarkOpacityField = document.createElement("div");
-  watermarkOpacityField.className = "control focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0";
+  watermarkOpacityField.className = "control";
   const watermarkOpacityHead = document.createElement("div");
-  watermarkOpacityHead.className = "control-head focus-visible-outline-3 focus-visible-outline-offset-1 flex items-baseline gap-8px";
+  watermarkOpacityHead.className = "control-head";
   const watermarkOpacityLabel = document.createElement("label");
-  watermarkOpacityLabel.className = "control-label focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
+  watermarkOpacityLabel.className = "control-label";
   watermarkOpacityLabel.htmlFor = "watermarkOpacity";
   watermarkOpacityLabel.textContent = "Opacity";
   const watermarkOpacityValue = document.createElement("span");
-  watermarkOpacityValue.className = "control-note focus-visible-outline-3 focus-visible-outline-offset-1 color-muted-12 text-12px";
+  watermarkOpacityValue.className = "control-note";
   watermarkOpacityValue.id = "watermarkOpacityValue";
   watermarkOpacityValue.textContent = "80%";
   watermarkOpacityHead.append(watermarkOpacityLabel, watermarkOpacityValue);
@@ -495,10 +495,10 @@
   watermarkOpacityInput.max = "100";
   watermarkOpacityInput.step = "5";
   watermarkOpacityInput.value = "80";
-  watermarkOpacityInput.className = "font-inherit color-inherit focus-visible-outline-3 focus-visible-outline-offset-1 w-full m-0 min-h-44px accent-color-accent";
+  watermarkOpacityInput.className = "control-range";
   watermarkOpacityField.append(watermarkOpacityHead, watermarkOpacityInput);
   const watermarkHint = document.createElement("p");
-  watermarkHint.className = "hint focus-visible-outline-3 focus-visible-outline-offset-1 m-0 color-muted-12 text-12px leading-1-4";
+  watermarkHint.className = "hint";
   watermarkHint.id = "watermarkHint";
 watermarkHint.textContent = "The mark draws on the background, behind the words, in the corner you pick. It sits inside the 4:5 safe zone, so it shows in the story and the feed post. It stays on this device and is saved for next time.";
   watermarkControl.append(watermarkHead, watermarkRow, watermarkOptions, watermarkOpacityField, watermarkInput, watermarkHint);
@@ -508,16 +508,16 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   // icons when the Different username box is on.
   for (const key of PLATFORM_ORDER) {
     const field = document.createElement("div");
-    field.className = "field focus-visible-outline-3 focus-visible-outline-offset-1 grid gap-6px min-w-0 hidden-display-none";
+    field.className = "field";
     field.hidden = true;
     const label = document.createElement("label");
-    label.className = "focus-visible-outline-3 focus-visible-outline-offset-1 text-13px weight-650-9 tracking-0-01em-2";
+    label.className = "field-label";
     label.htmlFor = "handle-" + key;
     label.textContent = PLATFORMS[key] + " handle";
     const input = document.createElement("input");
     input.id = "handle-" + key;
     input.type = "text";
-    input.className = "font-inherit color-inherit focus-visible-outline-3 focus-visible-outline-offset-1 w-full p-12px-13px border-1 rounded-5 bg-surface-2-2 text-text text-16px-2 leading-1-45-3 min-h-48px placeholder-color-muted placeholder-opacity-0-82 focus-border-color-accent focus-outline-3 focus-outline-offset-2";
+    input.className = "field-input";
     input.placeholder = "Same as footer";
     input.autocomplete = "off";
     input.value = state.handles[key] || "";

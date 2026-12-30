@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-30
 
+### 12:18 ET
+
+- Replace utility classes in the Storyline page and script with semantic component names, load `kernel.css?v=14`, and bump the saved copy to `storyline-v23`.
+
 ### 10:01 ET
 
 - Load the page style sheet `storyline.css` from `css.jao.life` after `kernel.css`, keep it in the service worker, and bump the saved copy to `storyline-v22`.
