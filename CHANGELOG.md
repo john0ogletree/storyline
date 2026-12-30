@@ -2,6 +2,12 @@
 
 Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-30
+
+### 09:03 ET
+
+- Restore the regular Storyline page, class names, script hooks and cache name used with the regular style sheet.
+
 ## 2026-12-29
 
 ### 18:23 ET
