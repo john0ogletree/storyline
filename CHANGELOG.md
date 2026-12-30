@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-30
 
+### 13:51 ET
+
+- Move Storyline to `https://john0ogletree.github.io/storyline/`, remove the custom domain and CNAME file, update manifest links, and bump the saved copy to `storyline-v25`.
+
 ### 12:47 ET
 
 - Load icons from `icon.jao.life`, allow `icon.jao.life` in the content security policy image list, update the README, and bump the saved copy to `storyline-v24`.

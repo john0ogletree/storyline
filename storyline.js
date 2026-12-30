@@ -1750,7 +1750,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       asked = true;
       tipCard.removeEventListener("click", ask);
       const script = document.createElement("script");
-      script.src = "https://tip.jao.life/tip.embed.js";
+      script.src = "https://john0ogletree.github.io/Tip/tip.embed.js";
       script.setAttribute("data-tip-auto", "false");
       script.onload = () => {
         if (window.TipEmbed) window.TipEmbed.open();
