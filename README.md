@@ -34,13 +34,13 @@ Its styles come from [css.jao.life/kernel.css](https://css.jao.life/kernel.css) 
 
 The script draws the update on a canvas in the browser and makes the PNG files there. Nothing is uploaded, and there is no server.
 There is no build step, no ready-made code packages, no cookies, no tracking, and no API keys.
-The only requests to another site are for the shared style sheets, the shared helper script `site.js?v=1` from `js.jao.life`, the tab icon, home-screen icons, and install screenshots from `media.jao.life`, the banner script from `banner.jao.life`, and the tip dialog from `tip.jao.life` when someone taps the tip card.
-A strict content security policy allows only those scripts, the page's own script, worker and web manifest, styles written inside the page for the tip dialog, images from `media.jao.life` and pictures stored as text (data URLs), and one small line of code from the service worker that resets the banner.
+The only requests to another site are for the shared style sheets, the shared helper script `site.js?v=1` from `js.jao.life`, the tab icon and home-screen icons from `icon.jao.life`, and install screenshots and share card from `media.jao.life`, the banner script from `banner.jao.life`, and the tip dialog from `tip.jao.life` when someone taps the tip card.
+A strict content security policy allows only those scripts, the page's own script, worker and web manifest, styles written inside the page for the tip dialog, images from `icon.jao.life` and `media.jao.life` and pictures stored as text (data URLs), and one small line of code from the service worker that resets the banner.
 
 The footer has an About this site note, the Updated date, a **Share this page** button, and links to `jao.life`, Updates, and the privacy policy at `privacy.jao.life`.
 The shared helper script adds the **Auto**, **Light**, and **Dark** theme buttons. A visitor's theme choice stays in this browser only, in local storage (`localStorage`), and is never sent anywhere.
 
-The tab icon, home-screen icons, and share card are in the `media` repo at `media.jao.life/storyline/`.
+The tab icon and home-screen icons are in the `icon` repo at `icon.jao.life/storyline/`. The share card is in the `media` repo at `media.jao.life/storyline/`.
 They show the J ring around a laurel wreath with a sunny hill landscape. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white. The share card shows the mark in a white tile next to the page title.
 The web manifest lets a visitor add the tool to a phone home screen and open it full screen. The install prompt shows a preview of the page.
 A service worker keeps the page, its script, the shared style sheets, and the shared helper script in the browser, so the tool opens and works with no network.
@@ -124,7 +124,7 @@ This is `storyline/og.png` in the `media` repo, 1200 × 630. It is the picture t
 
 - `index.html` — the page.
 - `storyline.js` — draws the update on the canvas, fits the text, draws the picture and watermark, saves the draft settings, and makes the PNG files.
-- `sw.js` — keeps the page, its script, the shared style sheets, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v23`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=14` and its page style sheet as `storyline.css`. The `?v=14` part is a version number. Raise it when a new look must show at once.
+- `sw.js` — keeps the page, its script, the shared style sheets, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v24`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=14` and its page style sheet as `storyline.css`. The `?v=14` part is a version number. Raise it when a new look must show at once.
 - `404.html` — the not-found page. It links back to `jao.life`, Updates, and the privacy policy.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 - `CNAME` — the file that holds the site's web address for GitHub Pages.

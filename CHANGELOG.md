@@ -4,6 +4,9 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2026-12-30
 
+### 12:47 ET
+
+- Load icons from `icon.jao.life`, allow `icon.jao.life` in the content security policy image list, update the README, and bump the saved copy to `storyline-v24`.
 ### 12:18 ET
 
 - Replace utility classes in the Storyline page and script with semantic component names, load `kernel.css?v=14`, and bump the saved copy to `storyline-v23`.
