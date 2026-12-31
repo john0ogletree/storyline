@@ -2,6 +2,12 @@
 
 Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-31
+
+### 15:17 ET
+
+- Make the Storyline page fill the screen width by dropping the 1160 px width cap in `storyline.css`, update the README, and bump the cache to `storyline-v28`.
+
 ## 2026-12-30
 
 ### 16:31 ET
