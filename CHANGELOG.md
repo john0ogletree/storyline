@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2027-01-01
 
+### 15:06 ET
+
+- Load `kernel.css?v=14` in the service worker, so its offline copy matches the page. Bump the saved copy to `storyline-v33` and update the README.
+
 ### 03:19 ET
 
 - Add a Picture side choice for the side-by-side layout. Left is the default and keeps the tall picture on the left with the words on the right. Right puts the picture on the right and the words on the left. The side is saved in the draft and My look. Update the hint text, README and the saved copy to `storyline-v32`.
