@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2027-01-01
 
+### 17:30 ET
+
+- Add the shared search box from `search.embed.js`. It highlights matching words on the page. Bump the saved copy to `storyline-v34` and update the README.
+
 ### 15:06 ET
 
 - Load `kernel.css?v=14` in the service worker, so its offline copy matches the page. Bump the saved copy to `storyline-v33` and update the README.
