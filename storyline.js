@@ -21,6 +21,10 @@
   // Text under this size on the 1080-wide canvas shows under 12 px on a
   // 390 px wide phone, so it is hard to read in the image.
   const READABLE_SIZE = 34;
+  // The footer wraps onto more lines, up to this many, at a readable size.
+  // With more usernames it uses a smaller size, then wraps as needed, so no
+  // username is squeezed.
+  const FOOTER_MAX_LINES = 5;
   // Picture box limits as a share of the space between the top of the words
   // area and the bottom of the word space. Fill draws the picture across the
   // full width of the card; Whole keeps the picture's shape inside the box.
@@ -737,20 +741,27 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       const lines = packFooterGroups(g, groups, size, stack, maxWidth, 0).lines;
       return { size: size, gap: 0, lineStep: 0, lines: lines };
     }
-    // Pick the layout with the fewest lines at the largest size that does not
-    // squeeze any username. If a group is too wide at every size, as with
-    // many icons and a long footer, use 22 px and squeeze its text.
-    let best = null;
-    let fallback = null;
-    for (let size = 38; size >= 22; size -= 2) {
+    // Use the largest size that shows every username whole and fits in
+    // FOOTER_MAX_LINES lines. If more usernames need more lines, use the
+    // readable size with the fewest lines, so nobody is squeezed. Squeeze the
+    // text only when one group is too wide at 24 px.
+    let fit = null;
+    let cleanFallback = null;
+    let last = null;
+    for (let size = 38; size >= 24; size -= 2) {
       const gap = Math.round(size * 0.8);
       const packed = packFooterGroups(g, groups, size, stack, maxWidth, gap);
-      if (packed.clean && (!best || packed.lines.length < best.lines.length)) {
-        best = { size: size, gap: gap, lines: packed.lines };
+      last = { size: size, gap: gap, lines: packed.lines };
+      if (!packed.clean) continue;
+      if (!cleanFallback || packed.lines.length < cleanFallback.lines.length) {
+        cleanFallback = { size: size, gap: gap, lines: packed.lines };
       }
-      if (size === 22) fallback = { size: 22, gap: gap, lines: packed.lines };
+      if (packed.lines.length <= FOOTER_MAX_LINES) {
+        fit = { size: size, gap: gap, lines: packed.lines };
+        break;
+      }
     }
-    const chosen = best || fallback;
+    const chosen = fit || cleanFallback || last;
     chosen.lineStep = Math.round(chosen.size * 1.3);
     return chosen;
   }

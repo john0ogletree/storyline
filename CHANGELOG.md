@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2027-01-01
 
+### 03:01 ET
+
+- Keep the Storyline footer readable when there are many usernames. The footer now picks the largest size that shows every username whole, wraps onto more lines (up to five lines at the full size), and uses a smaller size with more lines only when needed. No username is squeezed or cut short. Update the README and the saved copy to `storyline-v31`.
+
 ### 02:50 ET
 
 - Put a picture taller than wide beside the words in Fill mode, so a phone screenshot and the words show together and nothing is cropped. Wide pictures stay as a full-width rounded card above the words. Keep normal words whole when the words shrink to fit a narrow column. Update the hint text, README and the saved copy to `storyline-v30`.
