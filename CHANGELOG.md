@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2027-01-01
 
+### 03:19 ET
+
+- Add a Picture side choice for the side-by-side layout. Left is the default and keeps the tall picture on the left with the words on the right. Right puts the picture on the right and the words on the left. The side is saved in the draft and My look. Update the hint text, README and the saved copy to `storyline-v32`.
+
 ### 03:01 ET
 
 - Keep the Storyline footer readable when there are many usernames. The footer now picks the largest size that shows every username whole, wraps onto more lines (up to five lines at the full size), and uses a smaller size with more lines only when needed. No username is squeezed or cut short. Update the README and the saved copy to `storyline-v31`.

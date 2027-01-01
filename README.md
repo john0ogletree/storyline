@@ -76,11 +76,11 @@ One tap on a card fills the words and the whole look: theme, font, weight, align
 
 **Add a picture** opens the file picker (the window that lets you choose a file). **Change picture** or **Remove picture** replaces or clears it.
 A picture file (JPEG, PNG, WebP, or another common type) up to 20 MB draws in a rounded card inside the 4:5 safe zone.
-**Picture fit** has two choices. **Fill** is the default. A wide picture fills the full width of the safe zone as a card above the words. A picture taller than wide, such as a phone screenshot, sits beside the words: the picture fills the left side and the words fill the right side, so the whole picture and the words show together. **Whole** keeps the picture's shape and shows the whole picture in a box above the words.
+**Picture fit** has two choices. **Fill** is the default. A wide picture fills the full width of the safe zone as a card above the words. A picture taller than wide, such as a phone screenshot, sits beside the words: the picture takes one side and the words fill the other side, so the whole picture and the words show together. **Picture side** picks that side: **Left** is the default and **Right** puts the picture on the right. **Whole** keeps the picture's shape and shows the whole picture in a box above the words.
 An above-the-words card takes up to 58% of the safe zone height and is centered.
 The words keep a minimum size of 34 px on the canvas. When the words are long, the above-the-words card gets smaller first, down to 22% of the safe zone height. The words shrink to fit a narrow column, and a normal word does not break in the middle.
 If the words still do not fit at the smallest card, they shrink more, and the editor shows its small-text note.
-The picture fit choice stays in the draft.
+The picture fit and picture side choices stay in the draft and My look.
 
 The picture shows in the preview, the shelf picture, the Share story image, and both PNG downloads.
 It is never uploaded. It is not saved in the draft, My look, or the shelf. A starter card or an opened shelf post clears it.
@@ -126,7 +126,7 @@ This is `og.png` in the `storyline-og` repo, 1200 × 630. It is the picture that
 
 - `index.html` — the page.
 - `storyline.js` — draws the update on the canvas, fits the text, draws the picture and watermark, saves the draft settings, and makes the PNG files.
-- `sw.js` — keeps the page, its script, the shared style sheets, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v31`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=14` and its page style sheet as `storyline.css`. The `?v=14` part is a version number. Raise it when a new look must show at once.
+- `sw.js` — keeps the page, its script, the shared style sheets, and the shared helper script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v32`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=14` and its page style sheet as `storyline.css`. The `?v=14` part is a version number. Raise it when a new look must show at once.
 - `404.html` — the not-found page. It links back to `john0ogletree.github.io/Link-in-bio`, Updates, and the privacy policy.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 

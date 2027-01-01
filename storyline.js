@@ -194,6 +194,7 @@
     align: "center",
     texture: "clean",
     pictureFit: "fill",
+    pictureSide: "left",
     watermarkPos: "bottom-right",
     watermarkSize: "medium",
     watermarkOpacity: 0.8
@@ -301,6 +302,7 @@
       align: raw.align === "left" ? "left" : "center",
       texture: TEXTURES[raw.texture] ? raw.texture : "clean",
       pictureFit: raw.pictureFit === "whole" ? "whole" : "fill",
+      pictureSide: raw.pictureSide === "right" ? "right" : "left",
       watermarkPos: WATERMARK_POSITIONS.includes(raw.watermarkPos) ? raw.watermarkPos : "bottom-right",
       watermarkSize: WATERMARK_WIDTHS[raw.watermarkSize] ? raw.watermarkSize : "medium",
       watermarkOpacity: typeof raw.watermarkOpacity === "number" && raw.watermarkOpacity >= 0.1 && raw.watermarkOpacity <= 1 ? raw.watermarkOpacity : 0.8
@@ -325,6 +327,7 @@
       align: state.align,
       texture: state.texture,
       pictureFit: state.pictureFit,
+      pictureSide: state.pictureSide,
       watermarkPos: state.watermarkPos,
       watermarkSize: state.watermarkSize,
       watermarkOpacity: state.watermarkOpacity
@@ -414,7 +417,7 @@
   const pictureHint = document.createElement("p");
   pictureHint.className = "hint";
   pictureHint.id = "pictureHint";
-  pictureHint.textContent = "Fill draws a wide picture as a rounded card across the safe zone. A picture taller than wide sits beside the words, so the whole picture and the words show together. Whole shows the whole picture in a box above the words. The picture stays on this device and is not saved in the draft or shelf.";
+  pictureHint.textContent = "Fill draws a wide picture as a rounded card across the safe zone. A picture taller than wide sits beside the words, on the left or right, so the whole picture and the words show together. Whole shows the whole picture in a box above the words. The picture stays on this device and is not saved in the draft or shelf.";
   pictureControl.append(pictureHead, pictureRow, pictureInput, pictureHint);
   const keepRow = keepBtn.closest(".look-row");
   if (keepRow) keepRow.before(pictureControl);
@@ -512,7 +515,11 @@
   watermarkOpacityInput.className = "control-range";
   watermarkOpacityField.append(watermarkOpacityHead, watermarkOpacityInput);
   const pictureFitField = watermarkGroup("Picture fit", "pictureFit", [["fill", "Fill"], ["whole", "Whole"]]);
-  pictureControl.insertBefore(pictureFitField, pictureHint);
+  const pictureSideField = watermarkGroup("Picture side", "pictureSide", [["left", "Left"], ["right", "Right"]]);
+  const pictureOptions = document.createElement("div");
+  pictureOptions.className = "field-pair";
+  pictureOptions.append(pictureFitField, pictureSideField);
+  pictureControl.insertBefore(pictureOptions, pictureHint);
   const watermarkHint = document.createElement("p");
   watermarkHint.className = "hint";
   watermarkHint.id = "watermarkHint";
@@ -1015,15 +1022,22 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       const aspect = picture.naturalWidth / picture.naturalHeight;
       if (fit === "fill" && vertical) {
         // A tall picture (as on a phone) sits beside the words, so the whole
-        // picture and the words show together.
+        // picture and the words show together. Picture side picks which side
+        // the picture takes.
         if (hasText) {
           const maxPicW = Math.min(Math.round(contentW * SIDE_PICTURE_RATIO), contentW - SIDE_GAP - SIDE_TEXT_MIN);
           const picW = Math.max(1, Math.min(maxPicW, Math.round(areaH * aspect)));
           const picH = Math.round(picW / aspect);
           const picY = areaTop + Math.round((areaH - picH) / 2);
-          drawPictureAt(g, picture, PAD_X, picY, picW, picH);
-          textLeft = PAD_X + picW + SIDE_GAP;
-          textWidth = contentW - picW - SIDE_GAP;
+          if (state.pictureSide === "right") {
+            textLeft = PAD_X;
+            textWidth = contentW - picW - SIDE_GAP;
+            drawPictureAt(g, picture, STORY_W - PAD_X - picW, picY, picW, picH);
+          } else {
+            drawPictureAt(g, picture, PAD_X, picY, picW, picH);
+            textLeft = PAD_X + picW + SIDE_GAP;
+            textWidth = contentW - picW - SIDE_GAP;
+          }
         } else {
           const picW = Math.max(1, Math.min(contentW, Math.round(areaH * aspect)));
           const picH = Math.round(picW / aspect);
@@ -1242,6 +1256,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     state.align = look.align;
     state.texture = look.texture;
     if (look.pictureFit === "whole" || look.pictureFit === "fill") state.pictureFit = look.pictureFit;
+    if (look.pictureSide === "right" || look.pictureSide === "left") state.pictureSide = look.pictureSide;
     if (WATERMARK_POSITIONS.includes(look.watermarkPos)) state.watermarkPos = look.watermarkPos;
     if (WATERMARK_WIDTHS[look.watermarkSize]) state.watermarkSize = look.watermarkSize;
     if (typeof look.watermarkOpacity === "number" && look.watermarkOpacity >= 0.1 && look.watermarkOpacity <= 1) state.watermarkOpacity = look.watermarkOpacity;
