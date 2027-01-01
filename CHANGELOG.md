@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2027-01-01
 
+### 02:50 ET
+
+- Put a picture taller than wide beside the words in Fill mode, so a phone screenshot and the words show together and nothing is cropped. Wide pictures stay as a full-width rounded card above the words. Keep normal words whole when the words shrink to fit a narrow column. Update the hint text, README and the saved copy to `storyline-v30`.
+
 ### 02:44 ET
 
 - Draw the picture in Storyline as a rounded card across the full width of the safe zone, and add a Picture fit choice. Fill is the default and crops tall pictures in the middle so the picture stays large and clear. Whole shows the whole picture in a box above the words. Update the hint text, README and the saved copy to `storyline-v29`.

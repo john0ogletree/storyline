@@ -29,6 +29,11 @@
   const PICTURE_MAX_RATIO = 0.58;
   const PICTURE_MIN_RATIO = 0.22;
   const PICTURE_GAP = 56;
+  // A picture taller than wide sits beside the words. The picture takes up to
+  // this share of the width, and the words keep at least SIDE_TEXT_MIN px.
+  const SIDE_GAP = 44;
+  const SIDE_PICTURE_RATIO = 0.56;
+  const SIDE_TEXT_MIN = 240;
   const IMAGE_MAX_BYTES = 20 * 1024 * 1024;
   // Watermark limits. The mark sits inside the 4:5 safe zone so it shows in
   // both the story and the feed crop. Sizes are the mark's widest side.
@@ -405,7 +410,7 @@
   const pictureHint = document.createElement("p");
   pictureHint.className = "hint";
   pictureHint.id = "pictureHint";
-  pictureHint.textContent = "Fill draws the picture as a rounded card across the safe zone and crops tall pictures in the middle. Whole shows the whole picture in a box above the words. The picture gets smaller when the words are long, so the words stay readable. It stays on this device and is not saved in the draft or shelf.";
+  pictureHint.textContent = "Fill draws a wide picture as a rounded card across the safe zone. A picture taller than wide sits beside the words, so the whole picture and the words show together. Whole shows the whole picture in a box above the words. The picture stays on this device and is not saved in the draft or shelf.";
   pictureControl.append(pictureHead, pictureRow, pictureInput, pictureHint);
   const keepRow = keepBtn.closest(".look-row");
   if (keepRow) keepRow.before(pictureControl);
@@ -601,12 +606,23 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   // down to 1 px to fit every line. Very many line breaks can need less than
   // 1 px; the line height then scales down below 1 px and every line is still
   // kept inside the box.
+  // True when a normal word is wider than the line, so wrapText would split
+  // it in the middle. Very long tokens, such as web links, may split.
+  function splitsWord(g, text, maxWidth) {
+    for (const para of text.replace(/\r\n?/g, "\n").split("\n")) {
+      for (const word of para.trim().split(/\s+/)) {
+        if (word.length <= 16 && g.measureText(word).width > maxWidth) return true;
+      }
+    }
+    return false;
+  }
+
   function fitText(g, text, stack, weight, maxWidth, maxHeight) {
     function layout(size) {
       g.font = fontString(weight, size, stack);
       const lines = wrapText(g, text, maxWidth);
       const lineHeight = size * LINE_HEIGHT;
-      return { size, lines, lineHeight, height: lines.length * lineHeight };
+      return { size, lines, lineHeight, height: lines.length * lineHeight, splits: splitsWord(g, text, maxWidth) };
     }
 
     let low = MIN_SIZE;
@@ -615,9 +631,12 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     while (low <= high) {
       const mid = Math.floor((low + high) / 2);
       const attempt = layout(mid);
-      if (attempt.height <= maxHeight) {
+      if (attempt.height <= maxHeight && !attempt.splits) {
         best = attempt;
         low = mid + 1;
+      } else if (attempt.height <= maxHeight) {
+        // The size fits but splits a word. Try a smaller size first.
+        high = mid - 1;
       } else {
         high = mid - 1;
       }
@@ -772,10 +791,25 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     return "rgba(" + r + ", " + gValue + ", " + b + ", " + alpha + ")";
   }
 
-  // A chosen picture sits above the words inside the safe zone. Fill draws it
-  // as a rounded card across the full width and crops tall pictures in the
-  // middle, so the picture stays large and clear. Whole keeps the picture's
-  // shape and draws it whole, centred in a box. The box takes up to 58% of the
+  // Draw the whole picture in a rounded box at the given place.
+  function drawPictureAt(g, img, x, y, w, h) {
+    const radius = Math.min(28, w / 2, h / 2);
+    g.save();
+    g.beginPath();
+    g.moveTo(x + radius, y);
+    g.arcTo(x + w, y, x + w, y + h, radius);
+    g.arcTo(x + w, y + h, x, y + h, radius);
+    g.arcTo(x, y + h, x, y, radius);
+    g.arcTo(x, y, x + w, y, radius);
+    g.closePath();
+    g.clip();
+    g.drawImage(img, x, y, w, h);
+    g.restore();
+  }
+
+  // A wide picture sits above the words inside the safe zone. Fill draws it
+  // as a rounded card across the full width. Whole keeps the picture's shape
+  // and draws it whole, centred in a box. The box takes up to 58% of the
   // height and shrinks to 22% when the words need the room, so the words stay
   // at READABLE_SIZE or larger when they can. If the words still do not fit at
   // the smallest box, they shrink more and the editor shows its small-text
@@ -792,7 +826,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       h = img.naturalHeight * scale;
     }
     const x = (STORY_W - w) / 2;
-    const y = fit === "fill" ? top : top;
+    const y = top;
     const radius = Math.min(28, w / 2, h / 2);
     g.save();
     g.beginPath();
@@ -890,9 +924,9 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
 
   // Draw one line with the matching words in the accent colour. Lines without
   // a match keep the normal centred or left-aligned drawing.
-  function drawHighlightedLine(g, line, y, theme, highlight) {
+  function drawHighlightedLine(g, line, y, theme, highlight, left, width) {
     const full = g.measureText(line).width;
-    let x = state.align === "center" ? STORY_W / 2 - full / 2 : PAD_X;
+    let x = state.align === "center" ? left + width / 2 - full / 2 : left;
     g.textAlign = "left";
     const lower = line.toLowerCase();
     const needle = highlight.toLowerCase();
@@ -959,66 +993,92 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       g.fillText(kicker, state.align === "center" ? STORY_W / 2 : PAD_X, areaTopBase + 16, STORY_W - PAD_X * 2);
     }
 
+    const contentW = STORY_W - PAD_X * 2;
+    let textLeft = PAD_X;
+    let textWidth = contentW;
+
     if (picture) {
       const fit = state.pictureFit === "whole" ? "whole" : "fill";
+      const vertical = picture.naturalHeight > picture.naturalWidth;
       const areaH = Math.max(0, areaBottom - areaTop);
-      const picW = STORY_W - PAD_X * 2;
-      const maxH = Math.round(areaH * PICTURE_MAX_RATIO);
-      const minH = Math.min(maxH, Math.round(areaH * PICTURE_MIN_RATIO));
-      let picH = maxH;
-      if (hasText && areaH > 0) {
-        const weight = state.bold ? 800 : 400;
-        // Fill uses the whole box height. Whole follows the box limit until
-        // the picture's own shape is the cap, so check the height the picture
-        // will really take.
-        const textFits = (limit) => {
-          let h = limit;
-          if (fit === "whole") {
-            const scale = Math.min(picW / picture.naturalWidth, limit / picture.naturalHeight);
-            h = picture.naturalHeight * scale;
-          }
-          return textFitsAt(g, text, stack, weight, picW, areaBottom - (areaTop + h + PICTURE_GAP), READABLE_SIZE);
-        };
-        let low = minH;
-        let high = maxH;
-        let best = minH;
-        while (low <= high) {
-          const mid = Math.floor((low + high) / 2);
-          if (textFits(mid)) {
-            best = mid;
-            low = mid + 1;
-          } else {
-            high = mid - 1;
-          }
+      const aspect = picture.naturalWidth / picture.naturalHeight;
+      if (fit === "fill" && vertical) {
+        // A tall picture (as on a phone) sits beside the words, so the whole
+        // picture and the words show together.
+        if (hasText) {
+          const maxPicW = Math.min(Math.round(contentW * SIDE_PICTURE_RATIO), contentW - SIDE_GAP - SIDE_TEXT_MIN);
+          const picW = Math.max(1, Math.min(maxPicW, Math.round(areaH * aspect)));
+          const picH = Math.round(picW / aspect);
+          const picY = areaTop + Math.round((areaH - picH) / 2);
+          drawPictureAt(g, picture, PAD_X, picY, picW, picH);
+          textLeft = PAD_X + picW + SIDE_GAP;
+          textWidth = contentW - picW - SIDE_GAP;
+        } else {
+          const picW = Math.max(1, Math.min(contentW, Math.round(areaH * aspect)));
+          const picH = Math.round(picW / aspect);
+          const picX = Math.round((STORY_W - picW) / 2);
+          const picY = areaTop + Math.round((areaH - picH) / 2);
+          drawPictureAt(g, picture, picX, picY, picW, picH);
         }
-        picH = best;
+      } else {
+        const picW = contentW;
+        const maxH = Math.round(areaH * PICTURE_MAX_RATIO);
+        const minH = Math.min(maxH, Math.round(areaH * PICTURE_MIN_RATIO));
+        let picH = maxH;
+        if (hasText && areaH > 0) {
+          const weight = state.bold ? 800 : 400;
+          // Fill uses the whole box height. Whole follows the box limit until
+          // the picture's own shape is the cap, so check the height the
+          // picture will really take.
+          const textFits = (limit) => {
+            let h = limit;
+            if (fit === "whole") {
+              const scale = Math.min(picW / picture.naturalWidth, limit / picture.naturalHeight);
+              h = picture.naturalHeight * scale;
+            }
+            return textFitsAt(g, text, stack, weight, picW, areaBottom - (areaTop + h + PICTURE_GAP), READABLE_SIZE);
+          };
+          let low = minH;
+          let high = maxH;
+          let best = minH;
+          while (low <= high) {
+            const mid = Math.floor((low + high) / 2);
+            if (textFits(mid)) {
+              best = mid;
+              low = mid + 1;
+            } else {
+              high = mid - 1;
+            }
+          }
+          picH = best;
+        }
+        const h = drawPicture(g, picture, areaTop, picW, picH, fit);
+        areaTop += Math.round(h) + PICTURE_GAP;
       }
-      const h = drawPicture(g, picture, areaTop, picW, picH, fit);
-      areaTop += Math.round(h) + PICTURE_GAP;
     }
 
     if (hasText) {
       const weight = state.bold ? 800 : 400;
-      const fit = fitText(g, text, stack, weight, STORY_W - PAD_X * 2, areaBottom - areaTop);
+      const fit = fitText(g, text, stack, weight, textWidth, areaBottom - areaTop);
       fitSize = fit.size;
       g.textBaseline = "middle";
       g.font = fontString(weight, fit.size, stack);
       const blockHeight = fit.lines.length * fit.lineHeight;
       const firstCenter = (areaTop + areaBottom) / 2 - blockHeight / 2 + fit.lineHeight / 2;
-      const x = state.align === "center" ? STORY_W / 2 : PAD_X;
+      const x = state.align === "center" ? textLeft + textWidth / 2 : textLeft;
       for (let i = 0; i < fit.lines.length; i += 1) {
         const line = fit.lines[i];
         if (!line) continue;
         const y = firstCenter + i * fit.lineHeight;
         if (highlight && line.toLowerCase().indexOf(highlight.toLowerCase()) !== -1) {
-          drawHighlightedLine(g, line, y, theme, highlight);
+          drawHighlightedLine(g, line, y, theme, highlight, textLeft, textWidth);
         } else {
           g.fillStyle = theme.ink;
           g.textAlign = state.align === "center" ? "center" : "left";
           g.fillText(line, x, y);
         }
       }
-    } else {
+    } else if (!picture) {
       fitSize = null;
       g.fillStyle = theme.ink;
       g.globalAlpha = 0.46;
@@ -1030,6 +1090,8 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       g.font = fontString(500, 40, FONTS.sans);
       g.fillText("Write a post to see it here.", STORY_W / 2, middle + 30);
       g.globalAlpha = 1;
+    } else {
+      fitSize = null;
     }
 
     if (hasFooter) drawFooter(g, footerLayout, theme, stack);
