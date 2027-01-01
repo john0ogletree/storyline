@@ -22,8 +22,10 @@
   // 390 px wide phone, so it is hard to read in the image.
   const READABLE_SIZE = 34;
   // Picture box limits as a share of the space between the top of the words
-  // area and the bottom of the word space. With a picture, the words keep at
-  // least READABLE_SIZE, so a long caption shrinks the picture first.
+  // area and the bottom of the word space. Fill draws the picture across the
+  // full width of the card; Whole keeps the picture's shape inside the box.
+  // With a picture, the words keep at least READABLE_SIZE, so a long caption
+  // shrinks the picture first.
   const PICTURE_MAX_RATIO = 0.58;
   const PICTURE_MIN_RATIO = 0.22;
   const PICTURE_GAP = 56;
@@ -182,6 +184,7 @@
     bold: true,
     align: "center",
     texture: "clean",
+    pictureFit: "fill",
     watermarkPos: "bottom-right",
     watermarkSize: "medium",
     watermarkOpacity: 0.8
@@ -288,6 +291,7 @@
       bold: typeof raw.bold === "boolean" ? raw.bold : true,
       align: raw.align === "left" ? "left" : "center",
       texture: TEXTURES[raw.texture] ? raw.texture : "clean",
+      pictureFit: raw.pictureFit === "whole" ? "whole" : "fill",
       watermarkPos: WATERMARK_POSITIONS.includes(raw.watermarkPos) ? raw.watermarkPos : "bottom-right",
       watermarkSize: WATERMARK_WIDTHS[raw.watermarkSize] ? raw.watermarkSize : "medium",
       watermarkOpacity: typeof raw.watermarkOpacity === "number" && raw.watermarkOpacity >= 0.1 && raw.watermarkOpacity <= 1 ? raw.watermarkOpacity : 0.8
@@ -311,6 +315,7 @@
       bold: state.bold,
       align: state.align,
       texture: state.texture,
+      pictureFit: state.pictureFit,
       watermarkPos: state.watermarkPos,
       watermarkSize: state.watermarkSize,
       watermarkOpacity: state.watermarkOpacity
@@ -400,7 +405,7 @@
   const pictureHint = document.createElement("p");
   pictureHint.className = "hint";
   pictureHint.id = "pictureHint";
-  pictureHint.textContent = "The picture shows whole in a box above the words, inside the safe zone. It gets smaller when the words are long, so the words stay readable. It stays on this device and is not saved in the draft or shelf.";
+  pictureHint.textContent = "Fill draws the picture as a rounded card across the safe zone and crops tall pictures in the middle. Whole shows the whole picture in a box above the words. The picture gets smaller when the words are long, so the words stay readable. It stays on this device and is not saved in the draft or shelf.";
   pictureControl.append(pictureHead, pictureRow, pictureInput, pictureHint);
   const keepRow = keepBtn.closest(".look-row");
   if (keepRow) keepRow.before(pictureControl);
@@ -497,6 +502,8 @@
   watermarkOpacityInput.value = "80";
   watermarkOpacityInput.className = "control-range";
   watermarkOpacityField.append(watermarkOpacityHead, watermarkOpacityInput);
+  const pictureFitField = watermarkGroup("Picture fit", "pictureFit", [["fill", "Fill"], ["whole", "Whole"]]);
+  pictureControl.insertBefore(pictureFitField, pictureHint);
   const watermarkHint = document.createElement("p");
   watermarkHint.className = "hint";
   watermarkHint.id = "watermarkHint";
@@ -765,28 +772,45 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     return "rgba(" + r + ", " + gValue + ", " + b + ", " + alpha + ")";
   }
 
-  // A chosen picture shows whole in a rounded box above the words inside the
-  // safe zone. The box takes up to 58% of the height and shrinks to 22% when
-  // the words need the room, so the words stay at READABLE_SIZE or larger when
-  // they can. If the words still do not fit at the smallest box, they shrink
-  // more and the editor shows its small-text note. The guide is still only on
-  // screen, never in the saved PNG.
-  function drawPicture(g, img, top, maxW, maxH) {
-    const scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
-    const w = img.naturalWidth * scale;
-    const h = img.naturalHeight * scale;
+  // A chosen picture sits above the words inside the safe zone. Fill draws it
+  // as a rounded card across the full width and crops tall pictures in the
+  // middle, so the picture stays large and clear. Whole keeps the picture's
+  // shape and draws it whole, centred in a box. The box takes up to 58% of the
+  // height and shrinks to 22% when the words need the room, so the words stay
+  // at READABLE_SIZE or larger when they can. If the words still do not fit at
+  // the smallest box, they shrink more and the editor shows its small-text
+  // note. The guide is still only on screen, never in the saved PNG.
+  function drawPicture(g, img, top, maxW, maxH, fit) {
+    let w;
+    let h;
+    if (fit === "fill") {
+      w = maxW;
+      h = maxH;
+    } else {
+      const scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
+      w = img.naturalWidth * scale;
+      h = img.naturalHeight * scale;
+    }
     const x = (STORY_W - w) / 2;
+    const y = fit === "fill" ? top : top;
     const radius = Math.min(28, w / 2, h / 2);
     g.save();
     g.beginPath();
-    g.moveTo(x + radius, top);
-    g.arcTo(x + w, top, x + w, top + h, radius);
-    g.arcTo(x + w, top + h, x, top + h, radius);
-    g.arcTo(x, top + h, x, top, radius);
-    g.arcTo(x, top, x + w, top, radius);
+    g.moveTo(x + radius, y);
+    g.arcTo(x + w, y, x + w, y + h, radius);
+    g.arcTo(x + w, y + h, x, y + h, radius);
+    g.arcTo(x, y + h, x, y, radius);
+    g.arcTo(x, y, x + w, y, radius);
     g.closePath();
     g.clip();
-    g.drawImage(img, x, top, w, h);
+    if (fit === "fill") {
+      const cover = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const dw = img.naturalWidth * cover;
+      const dh = img.naturalHeight * cover;
+      g.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    } else {
+      g.drawImage(img, x, y, w, h);
+    }
     g.restore();
     return h;
   }
@@ -936,6 +960,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     }
 
     if (picture) {
+      const fit = state.pictureFit === "whole" ? "whole" : "fill";
       const areaH = Math.max(0, areaBottom - areaTop);
       const picW = STORY_W - PAD_X * 2;
       const maxH = Math.round(areaH * PICTURE_MAX_RATIO);
@@ -943,11 +968,15 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       let picH = maxH;
       if (hasText && areaH > 0) {
         const weight = state.bold ? 800 : 400;
-        // The drawn height follows the box limit until the picture's own shape
-        // is the cap, so check the height the picture will really take.
+        // Fill uses the whole box height. Whole follows the box limit until
+        // the picture's own shape is the cap, so check the height the picture
+        // will really take.
         const textFits = (limit) => {
-          const scale = Math.min(picW / picture.naturalWidth, limit / picture.naturalHeight);
-          const h = picture.naturalHeight * scale;
+          let h = limit;
+          if (fit === "whole") {
+            const scale = Math.min(picW / picture.naturalWidth, limit / picture.naturalHeight);
+            h = picture.naturalHeight * scale;
+          }
           return textFitsAt(g, text, stack, weight, picW, areaBottom - (areaTop + h + PICTURE_GAP), READABLE_SIZE);
         };
         let low = minH;
@@ -964,7 +993,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
         }
         picH = best;
       }
-      const h = drawPicture(g, picture, areaTop, picW, picH);
+      const h = drawPicture(g, picture, areaTop, picW, picH, fit);
       areaTop += Math.round(h) + PICTURE_GAP;
     }
 
@@ -1139,6 +1168,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     state.bold = look.bold;
     state.align = look.align;
     state.texture = look.texture;
+    if (look.pictureFit === "whole" || look.pictureFit === "fill") state.pictureFit = look.pictureFit;
     if (WATERMARK_POSITIONS.includes(look.watermarkPos)) state.watermarkPos = look.watermarkPos;
     if (WATERMARK_WIDTHS[look.watermarkSize]) state.watermarkSize = look.watermarkSize;
     if (typeof look.watermarkOpacity === "number" && look.watermarkOpacity >= 0.1 && look.watermarkOpacity <= 1) state.watermarkOpacity = look.watermarkOpacity;

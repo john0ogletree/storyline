@@ -2,6 +2,12 @@
 
 Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2027-01-01
+
+### 02:44 ET
+
+- Draw the picture in Storyline as a rounded card across the full width of the safe zone, and add a Picture fit choice. Fill is the default and crops tall pictures in the middle so the picture stays large and clear. Whole shows the whole picture in a box above the words. Update the hint text, README and the saved copy to `storyline-v29`.
+
 ## 2026-12-31
 
 ### 15:17 ET
