@@ -25,6 +25,10 @@
   // With more usernames it uses a smaller size, then wraps as needed, so no
   // username is squeezed.
   const FOOTER_MAX_LINES = 5;
+  // The post header sits at the top of the 4:5 safe zone, above the small
+  // label and the words: the date, the username and the year progress.
+  const HEADER_H = 130;
+  const HEADER_GAP = 28;
   // Picture box limits as a share of the space between the top of the words
   // area and the bottom of the word space. Fill draws the picture across the
   // full width of the card; Whole keeps the picture's shape inside the box.
@@ -237,10 +241,6 @@
   const contextHandle = document.getElementById("contextHandle");
   const contextAvatar = document.getElementById("contextAvatar");
   const studioHandle = document.getElementById("studioHandle");
-  const contextDate = document.getElementById("contextDate");
-  const contextYearText = document.getElementById("contextYearText");
-  const contextYearFill = document.getElementById("contextYearFill");
-  const contextYearPct = document.getElementById("contextYearPct");
   const shareBtn = document.getElementById("shareStory");
   const storyBtn = document.getElementById("downloadStory");
   const feedBtn = document.getElementById("downloadFeed");
@@ -946,6 +946,85 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
 
   // Draw one line with the matching words in the accent colour. Lines without
   // a match keep the normal centred or left-aligned drawing.
+  // The post header values come from the device clock and time zone.
+  function postHeaderInfo() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const start = new Date(year, 0, 1);
+    const next = new Date(year + 1, 0, 1);
+    const dayMs = 86400000;
+    const dayOfYear = Math.floor((now - start) / dayMs) + 1;
+    const daysInYear = Math.round((next - start) / dayMs);
+    const pct = Math.max(0, Math.min(100, ((now - start) / (next - start)) * 100));
+    return {
+      date: now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }).toUpperCase(),
+      user: displayHandle(),
+      day: "Day " + dayOfYear + " of " + daysInYear,
+      pct: (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + "%",
+      ratio: pct / 100
+    };
+  }
+
+  function fillRoundRect(g, x, y, w, h, r) {
+    const rad = Math.min(r, h / 2, w / 2);
+    g.beginPath();
+    g.moveTo(x + rad, y);
+    g.arcTo(x + w, y, x + w, y + h, rad);
+    g.arcTo(x + w, y + h, x, y + h, rad);
+    g.arcTo(x, y + h, x, y, rad);
+    g.arcTo(x, y, x + w, y, rad);
+    g.closePath();
+    g.fill();
+  }
+
+  // Three separate blocks: the date, the username and the year progress.
+  function drawPostHeader(g, theme, stack, top) {
+    const info = postHeaderInfo();
+    const contentW = STORY_W - PAD_X * 2;
+    const center = state.align === "center";
+    g.textBaseline = "middle";
+
+    g.fillStyle = theme.accent;
+    g.textAlign = center ? "center" : "left";
+    g.font = fontString(700, 26, stack);
+    g.fillText(info.date, center ? STORY_W / 2 : PAD_X, top + 16, contentW);
+
+    let userSize = 42;
+    g.font = fontString(800, userSize, stack);
+    while (userSize > 20 && g.measureText(info.user).width > contentW) {
+      userSize -= 2;
+      g.font = fontString(800, userSize, stack);
+    }
+    g.fillStyle = theme.ink;
+    g.fillText(info.user, center ? STORY_W / 2 : PAD_X, top + 65, contentW);
+
+    const rowY = top + 115;
+    g.font = fontString(600, 24, stack);
+    g.textAlign = "left";
+    g.fillStyle = theme.ink;
+    g.globalAlpha = 0.82;
+    g.fillText(info.day, PAD_X, rowY, contentW);
+    const dayW = g.measureText(info.day).width;
+    g.textAlign = "right";
+    g.globalAlpha = 1;
+    g.fillStyle = theme.accent;
+    g.fillText(info.pct, PAD_X + contentW, rowY);
+    const pctW = g.measureText(info.pct).width;
+    const barLeft = PAD_X + dayW + 24;
+    const barRight = PAD_X + contentW - pctW - 24;
+    const barH = 10;
+    if (barRight - barLeft > 40) {
+      const barW = barRight - barLeft;
+      g.globalAlpha = 0.24;
+      g.fillStyle = theme.ink;
+      fillRoundRect(g, barLeft, rowY - barH / 2, barW, barH, barH / 2);
+      g.globalAlpha = 1;
+      g.fillStyle = theme.accent;
+      fillRoundRect(g, barLeft, rowY - barH / 2, Math.max(barH, barW * info.ratio), barH, barH / 2);
+    }
+    g.globalAlpha = 1;
+  }
+
   function drawHighlightedLine(g, line, y, theme, highlight, left, width) {
     const full = g.measureText(line).width;
     let x = state.align === "center" ? left + width / 2 - full / 2 : left;
@@ -999,8 +1078,11 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     const footerLayout = hasFooter ? layoutFooter(g, groups, stack) : null;
     const footerSpace = hasFooter ? 92 + (footerLayout.lines.length - 1) * footerLayout.lineStep : 0;
     const areaTopBase = SAFE_TOP + PAD_Y;
-    let areaTop = areaTopBase + (hasKicker ? 74 : 0);
+    const headerSpace = hasText ? HEADER_H + HEADER_GAP : 0;
+    let areaTop = areaTopBase + headerSpace + (hasKicker ? 74 : 0);
     const areaBottom = SAFE_BOTTOM - PAD_Y - footerSpace;
+
+    if (hasText) drawPostHeader(g, theme, stack, areaTopBase);
 
     if (hasKicker) {
       let kSize = 34;
@@ -1012,7 +1094,7 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       g.fillStyle = theme.accent;
       g.textAlign = state.align === "center" ? "center" : "left";
       g.textBaseline = "middle";
-      g.fillText(kicker, state.align === "center" ? STORY_W / 2 : PAD_X, areaTopBase + 16, STORY_W - PAD_X * 2);
+      g.fillText(kicker, state.align === "center" ? STORY_W / 2 : PAD_X, areaTopBase + headerSpace + 16, STORY_W - PAD_X * 2);
     }
 
     const contentW = STORY_W - PAD_X * 2;
@@ -1592,7 +1674,8 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
         return;
       }
     }
-    if (hasText && state.kicker.trim() && p.y >= SAFE_TOP + PAD_Y - 20 && p.y <= SAFE_TOP + PAD_Y + 56) {
+    const kickerTop = SAFE_TOP + PAD_Y + (hasText ? HEADER_H + HEADER_GAP : 0);
+    if (hasText && state.kicker.trim() && p.y >= kickerTop - 20 && p.y <= kickerTop + 56) {
       openPanel("words", kickerInput);
       return;
     }
@@ -1854,25 +1937,6 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   shareBtn.hidden = !fileShare;
   shareBtn.classList.toggle("primary", fileShare);
   storyBtn.classList.toggle("primary", !fileShare);
-
-  // The post header shows today's date and how much of the year has passed.
-  // Both follow the device clock and use the device time zone.
-  function showContextFacts() {
-    const now = new Date();
-    contextDate.textContent = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-    const year = now.getFullYear();
-    const start = new Date(year, 0, 1);
-    const next = new Date(year + 1, 0, 1);
-    const dayMs = 86400000;
-    const dayOfYear = Math.floor((now - start) / dayMs) + 1;
-    const daysInYear = Math.round((next - start) / dayMs);
-    const pct = Math.max(0, Math.min(100, ((now - start) / (next - start)) * 100));
-    contextYearText.textContent = "Day " + dayOfYear + " of " + daysInYear;
-    contextYearFill.style.width = pct.toFixed(2) + "%";
-    contextYearPct.textContent = (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + "%";
-  }
-
-  showContextFacts();
 
   syncInputs();
   drawScene(ctx);
