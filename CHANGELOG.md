@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2027-01-02
 
+### 01:43 ET
+
+- Load the script as `storyline.js?v=41` and fetch it with `no-cache` in the service worker, so a phone shows the new script right after a deploy instead of the old copy the browser kept. Bump the saved copy to `storyline-v41` and update the README.
+
 ### 01:40 ET
 
 - Put all the post header fields in one horizontal row: the date and the username on the left, the day and the percent on the right. The row shrinks its text to fit the width and takes less height above the words. Bump the saved copy to `storyline-v40` and update the README.

@@ -3,11 +3,11 @@
 // script that clears the banner's saved hide choice, so the strip shows on
 // each visit.
 
-const CACHE = "storyline-v40";
+const CACHE = "storyline-v41";
 const CSS = "https://john0ogletree.github.io/css/kernel.css?v=14";
 const PAGE_CSS = "https://john0ogletree.github.io/css/storyline.css";
 const SITE = "https://john0ogletree.github.io/js/site.js?v=1";
-const FILES = ["./", "./storyline.js"];
+const FILES = ["./", "./storyline.js?v=41"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -101,10 +101,11 @@ async function style(request) {
 }
 
 // The script follows the same rule: the network first, then the stored copy.
+// no-cache skips a stale browser copy of the script after a new deploy.
 async function asset(request) {
   const cache = await caches.open(CACHE);
   try {
-    const fresh = await fetch(request);
+    const fresh = await fetch(request, { cache: "no-cache" });
     if (fresh.ok) await cache.put(request, fresh.clone());
     return fresh;
   } catch (error) {
