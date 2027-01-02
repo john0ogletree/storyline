@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2027-01-01
 
+### 23:58 ET
+
+- Combine the username fields into one. The Footer field is now Username, and the per-icon handle fields and the Use a different handle for an icon box are gone. The one username draws in the post header, in the footer with the icons, and in the studio bar. Old drafts and saved looks keep their footer text; when it is empty, the first old per-icon handle fills it. Bump the saved copy to `storyline-v38` and update the README.
+
 ### 23:33 ET
 
 - Add a post header at the top of the 4:5 safe zone, above the small label and the words: the date, the username (the handle in the footer), and the year progress with the day, a bar and the percent. The three blocks draw on the canvas, so they show in the Story and Feed previews and in both saved PNG files. The date and progress follow the device clock and time zone. The header shows when the post has words. Bump the saved copy to `storyline-v37` and update the README.

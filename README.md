@@ -56,12 +56,12 @@ When the fitted text is under 34 px on the 1080-wide canvas, about 12 px on a 39
 
 The update text is not saved in the draft (the work in progress that the page remembers), so the field is empty when you come back.
 When the update field has text, the page asks before it closes or reloads, so an update is not lost by accident.
-The theme, font, weight, align, footer, icons, handles, backdrop, and box stay in the draft. A picture added with **Add a picture** is not saved in the draft.
+The theme, font, weight, align, username, icons, backdrop, and box stay in the draft. A picture added with **Add a picture** is not saved in the draft.
 
-A post header sits at the top of the 4:5 safe zone, above the small label and the words. It has three separate blocks: today's date in capital letters, the username (the handle in the footer), and the year progress with the day, a bar and the percent. The date and the progress use the device clock and time zone. The header draws on the canvas, so it shows in both previews and in both saved PNG files, and it shows when the post has words.
-The page opens with a studio bar that shows the current handle.
+A post header sits at the top of the 4:5 safe zone, above the small label and the words. It has three separate blocks: today's date in capital letters, the username (from the username field), and the year progress with the day, a bar and the percent. The date and the progress use the device clock and time zone. The header draws on the canvas, so it shows in both previews and in both saved PNG files, and it shows when the post has words.
+The page opens with a studio bar that shows the current username.
 Five starter cards show inside the preview until the post has words: **New post**, **Behind the scenes**, **A small win**, **Question for you**, and **Link in bio**.
-One tap on a card fills the words and the whole look: theme, font, weight, align, backdrop, footer, and icons.
+One tap on a card fills the words and the whole look: theme, font, weight, align, backdrop, username, and icons.
 
 ### 2. Pick the look
 
@@ -70,8 +70,8 @@ One tap on a card fills the words and the whole look: theme, font, weight, align
 - **Letter style:** three fonts already on your device, bold or regular weight, and left or center align.
 - **Small label:** drawn above the update text in the top part of the safe zone. It shrinks to fit the width.
 - **Highlight words:** drawn in the theme accent colour within each line.
-- **Footer:** You can add one or more platform icons: Instagram, TikTok, X, Threads, Facebook, Bluesky, GitHub, Twitch, YouTube, Snapchat, LinkedIn, and Website. Tap the buttons to pick several, or **None** to clear them. The icons draw in the theme accent colour before the footer text, or alone. The icons live in the page, so the tool makes no new request.
-- **Different handles:** each selected icon can have its own handle. Tick **Use a different handle for an icon** to show a field for each selected icon. An empty field uses the footer text. An icon with its own handle draws as its own icon and handle pair after the icons that share the footer. The footer wraps onto more lines at a readable size, up to five lines at the full size. A long list uses a slightly smaller size and more lines if needed, so every username shows whole and none is squeezed or cut short.
+- **Username:** one field for the whole post. It draws in the post header, in the footer with your icons, and in the studio bar. Add a leading `@` if you want one; the post header adds it when it is missing. A long username uses a smaller size so it stays inside the side padding.
+- **Footer icons:** You can add one or more platform icons: Instagram, TikTok, X, Threads, Facebook, Bluesky, GitHub, Twitch, YouTube, Snapchat, LinkedIn, and Website. Tap the buttons to pick several, or **None** to clear them. The icons draw in the theme accent colour before the username, or alone. The icons live in the page, so the tool makes no new request.
 - **Backdrop (the background behind your words):** Clean, Soft glow, Paper grain, or Soft edge. The glow, grain, and edge draw on the canvas and stay in the saved PNG files.
 
 ### 3. Add a picture (optional)
@@ -103,7 +103,7 @@ The bottom edge of the 4:5 box is also a drag control. Drag it down for Feed or 
 The guide draws a soft outline, a small `4:5` label, and a drag control instead of a labelled box. A **Grid** button adds a rule-of-thirds grid (a grid that divides the picture into thirds to help place things). A **Zoom 2×** button doubles the preview.
 Tap the small label, the footer, or the watermark in the preview to open its settings.
 
-My look saves the theme, type, footer, handles, icons, backdrop, and watermark settings in `localStorage` under `storyline-look-v1`. My look can apply it again.
+My look saves the theme, type, username, icons, backdrop, and watermark settings in `localStorage` under `storyline-look-v1`. My look can apply it again.
 **Keep this post**, the download buttons, and the Share button add the post to **Your shelf**. The shelf is a local row of up to six recent posts, each with a small picture, the words, and the look. Tap a shelf card to open it in the editor, or use **Remove** or **Clear shelf**. The shelf stays in `localStorage` under `storyline-posts-v1`.
 
 On a desktop or wide screen, the preview stays in view beside the editor.
@@ -128,7 +128,7 @@ This is `og.png` in the `storyline-og` repo, 1200 × 630. It is the picture that
 
 - `index.html` — the page.
 - `storyline.js` — draws the update on the canvas, fits the text, draws the picture and watermark, saves the draft settings, and makes the PNG files.
-- `sw.js` — keeps the page, its script, the shared style sheets, the shared helper script, and the search box script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v37`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=14` and its page style sheet as `storyline.css`. The `?v=14` part is a version number. Raise it when a new look must show at once.
+- `sw.js` — keeps the page, its script, the shared style sheets, the shared helper script, and the search box script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v38`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=14` and its page style sheet as `storyline.css`. The `?v=14` part is a version number. Raise it when a new look must show at once.
 - `404.html` — the not-found page. It links back to `john0ogletree.github.io/Link-in-bio`, Updates, and the privacy policy.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 

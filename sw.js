@@ -3,7 +3,7 @@
 // script that clears the banner's saved hide choice, so the strip shows on
 // each visit.
 
-const CACHE = "storyline-v37";
+const CACHE = "storyline-v38";
 const CSS = "https://john0ogletree.github.io/css/kernel.css?v=14";
 const PAGE_CSS = "https://john0ogletree.github.io/css/storyline.css";
 const SITE = "https://john0ogletree.github.io/js/site.js?v=1";
