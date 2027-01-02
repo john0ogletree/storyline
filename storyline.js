@@ -22,8 +22,9 @@
   // 390 px wide phone, so it is hard to read in the image.
   const READABLE_SIZE = 34;
   // The post header sits at the top of the 4:5 safe zone, above the small
-  // label and the words: the date, the username and the year progress.
-  const HEADER_H = 130;
+  // label and the words: the date, the username and the year progress, all in
+  // one row.
+  const HEADER_H = 48;
   const HEADER_GAP = 28;
   // Picture box limits as a share of the space between the top of the words
   // area and the bottom of the word space. Fill draws the picture across the
@@ -887,37 +888,59 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     };
   }
 
-  // Three separate blocks: the date, the username and the year progress.
+  // One row across the safe zone: the date and the username on the left, the
+  // day and the percent on the right. The row shrinks to fit the width.
   function drawPostHeader(g, theme, stack, top) {
     const info = postHeaderInfo();
     const contentW = STORY_W - PAD_X * 2;
-    const center = state.align === "center";
+    const y = top + HEADER_H / 2;
     g.textBaseline = "middle";
-
-    g.fillStyle = theme.accent;
-    g.textAlign = center ? "center" : "left";
-    g.font = fontString(700, 26, stack);
-    g.fillText(info.date, center ? STORY_W / 2 : PAD_X, top + 16, contentW);
-
-    let userSize = 42;
-    g.font = fontString(800, userSize, stack);
-    while (userSize > 20 && g.measureText(info.user).width > contentW) {
-      userSize -= 2;
-      g.font = fontString(800, userSize, stack);
-    }
-    g.fillStyle = theme.ink;
-    g.fillText(info.user, center ? STORY_W / 2 : PAD_X, top + 65, contentW);
-
-    const rowY = top + 115;
-    g.font = fontString(600, 24, stack);
     g.textAlign = "left";
+
+    function measure(scale, userSize) {
+      const dateSize = Math.round(26 * scale);
+      const metaSize = Math.round(24 * scale);
+      const gap = Math.round(18 * scale);
+      const user = userSize || Math.round(34 * scale);
+      g.font = fontString(700, dateSize, stack);
+      const dateW = g.measureText(info.date).width;
+      g.font = fontString(800, user, stack);
+      const userW = g.measureText(info.user).width;
+      g.font = fontString(600, metaSize, stack);
+      const dayW = g.measureText(info.day).width;
+      const pctW = g.measureText(info.pct).width;
+      return {
+        dateSize: dateSize, userSize: user, metaSize: metaSize, gap: gap,
+        dateW: dateW, userW: userW, dayW: dayW, pctW: pctW,
+        total: dateW + userW + dayW + pctW + gap * 3
+      };
+    }
+
+    let scale = 1;
+    let m = measure(scale);
+    while (m.total > contentW && scale > 0.6) {
+      scale -= 0.04;
+      m = measure(scale);
+    }
+    while (m.total > contentW && m.userSize > 16) {
+      m = measure(scale, m.userSize - 2);
+    }
+
+    g.font = fontString(700, m.dateSize, stack);
+    g.fillStyle = theme.accent;
+    g.fillText(info.date, PAD_X, y);
+    g.font = fontString(800, m.userSize, stack);
+    g.fillStyle = theme.ink;
+    const userMax = Math.max(0, contentW - m.dateW - m.gap * 3 - m.dayW - m.pctW);
+    g.fillText(info.user, PAD_X + m.dateW + m.gap, y, userMax);
+
+    g.textAlign = "right";
+    g.font = fontString(600, m.metaSize, stack);
+    g.fillStyle = theme.accent;
+    g.fillText(info.pct, PAD_X + contentW, y);
     g.fillStyle = theme.ink;
     g.globalAlpha = 0.82;
-    g.fillText(info.day, PAD_X, rowY, contentW);
-    g.textAlign = "right";
-    g.globalAlpha = 1;
-    g.fillStyle = theme.accent;
-    g.fillText(info.pct, PAD_X + contentW, rowY);
+    g.fillText(info.day, PAD_X + contentW - m.pctW - m.gap, y);
     g.globalAlpha = 1;
   }
 
