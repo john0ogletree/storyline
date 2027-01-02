@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2027-01-01
 
+### 23:33 ET
+
+- Add three separate divs to the header: today's date, the username (the handle in the footer), and a year progress bar with the day and percent of the year. The date and progress follow the device clock, and the username updates with the handle. Bump the saved copy to `storyline-v35` and update the README.
+
 ### 17:30 ET
 
 - Add the shared search box from `search.embed.js`. It highlights matching words on the page. Bump the saved copy to `storyline-v34` and update the README.

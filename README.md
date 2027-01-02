@@ -58,6 +58,7 @@ The update text is not saved in the draft (the work in progress that the page re
 When the update field has text, the page asks before it closes or reloads, so an update is not lost by accident.
 The theme, font, weight, align, footer, icons, handles, backdrop, and box stay in the draft. A picture added with **Add a picture** is not saved in the draft.
 
+The header shows today's date, the username (the handle in the footer), and how much of the year has passed, each in its own div. The date and the progress use the device clock and time zone, and the username changes with the handle.
 The page opens with a studio bar that shows the current handle.
 Five starter cards show inside the preview until the post has words: **New post**, **Behind the scenes**, **A small win**, **Question for you**, and **Link in bio**.
 One tap on a card fills the words and the whole look: theme, font, weight, align, backdrop, footer, and icons.
@@ -127,7 +128,7 @@ This is `og.png` in the `storyline-og` repo, 1200 × 630. It is the picture that
 
 - `index.html` — the page.
 - `storyline.js` — draws the update on the canvas, fits the text, draws the picture and watermark, saves the draft settings, and makes the PNG files.
-- `sw.js` — keeps the page, its script, the shared style sheets, the shared helper script, and the search box script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v34`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=14` and its page style sheet as `storyline.css`. The `?v=14` part is a version number. Raise it when a new look must show at once.
+- `sw.js` — keeps the page, its script, the shared style sheets, the shared helper script, and the search box script for offline use. It also clears the banner's saved hide choice. The page shows the work-in-progress notice under the header and in the footer. The saved copy is named `storyline-v35`. Change that name when the page changes in a way the old copy must not keep. The page loads the shared style sheet as `kernel.css?v=14` and its page style sheet as `storyline.css`. The `?v=14` part is a version number. Raise it when a new look must show at once.
 - `404.html` — the not-found page. It links back to `john0ogletree.github.io/Link-in-bio`, Updates, and the privacy policy.
 - `manifest.webmanifest` — the web manifest. It gives the page its name, colours, icons, and screenshots for the home screen.
 
