@@ -237,11 +237,10 @@
   const contextHandle = document.getElementById("contextHandle");
   const contextAvatar = document.getElementById("contextAvatar");
   const studioHandle = document.getElementById("studioHandle");
-  const headerDate = document.getElementById("headerDate");
-  const headerUser = document.getElementById("headerUser");
-  const headerYearText = document.getElementById("headerYearText");
-  const headerYearFill = document.getElementById("headerYearFill");
-  const headerYearPct = document.getElementById("headerYearPct");
+  const contextDate = document.getElementById("contextDate");
+  const contextYearText = document.getElementById("contextYearText");
+  const contextYearFill = document.getElementById("contextYearFill");
+  const contextYearPct = document.getElementById("contextYearPct");
   const shareBtn = document.getElementById("shareStory");
   const storyBtn = document.getElementById("downloadStory");
   const feedBtn = document.getElementById("downloadFeed");
@@ -1183,7 +1182,6 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     const handle = displayHandle();
     contextHandle.textContent = handle;
     studioHandle.textContent = handle;
-    headerUser.textContent = handle;
     contextAvatar.textContent = avatarText(handle);
 
     pictureNameEl.textContent = picture ? pictureName : "None";
@@ -1857,11 +1855,11 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   shareBtn.classList.toggle("primary", fileShare);
   storyBtn.classList.toggle("primary", !fileShare);
 
-  // The header shows today's date and how much of the year has passed.
+  // The post header shows today's date and how much of the year has passed.
   // Both follow the device clock and use the device time zone.
-  function showHeaderFacts() {
+  function showContextFacts() {
     const now = new Date();
-    headerDate.textContent = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    contextDate.textContent = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
     const year = now.getFullYear();
     const start = new Date(year, 0, 1);
     const next = new Date(year + 1, 0, 1);
@@ -1869,12 +1867,12 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     const dayOfYear = Math.floor((now - start) / dayMs) + 1;
     const daysInYear = Math.round((next - start) / dayMs);
     const pct = Math.max(0, Math.min(100, ((now - start) / (next - start)) * 100));
-    headerYearText.textContent = "Day " + dayOfYear + " of " + daysInYear;
-    headerYearFill.style.width = pct.toFixed(2) + "%";
-    headerYearPct.textContent = (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + "%";
+    contextYearText.textContent = "Day " + dayOfYear + " of " + daysInYear;
+    contextYearFill.style.width = pct.toFixed(2) + "%";
+    contextYearPct.textContent = (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + "%";
   }
 
-  showHeaderFacts();
+  showContextFacts();
 
   syncInputs();
   drawScene(ctx);

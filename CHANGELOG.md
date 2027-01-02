@@ -6,7 +6,7 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ### 23:33 ET
 
-- Add three separate divs to the header: today's date, the username (the handle in the footer), and a year progress bar with the day and percent of the year. The date and progress follow the device clock, and the username updates with the handle. Bump the saved copy to `storyline-v35` and update the README.
+- Add three separate divs to the post header above the post text in the preview: today's date, the username (the handle in the footer), and a year progress bar with the day and percent of the year. The date and progress follow the device clock, and the username updates with the handle. On the small phone preview the extra items shrink to fit the top band. Bump the saved copy to `storyline-v36` and update the README.
 
 ### 17:30 ET
 
