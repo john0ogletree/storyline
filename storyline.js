@@ -883,21 +883,8 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       date: now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }).toUpperCase(),
       user: displayHandle(),
       day: "Day " + dayOfYear + " of " + daysInYear,
-      pct: (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + "%",
-      ratio: pct / 100
+      pct: (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + "%"
     };
-  }
-
-  function fillRoundRect(g, x, y, w, h, r) {
-    const rad = Math.min(r, h / 2, w / 2);
-    g.beginPath();
-    g.moveTo(x + rad, y);
-    g.arcTo(x + w, y, x + w, y + h, rad);
-    g.arcTo(x + w, y + h, x, y + h, rad);
-    g.arcTo(x, y + h, x, y, rad);
-    g.arcTo(x, y, x + w, y, rad);
-    g.closePath();
-    g.fill();
   }
 
   // Three separate blocks: the date, the username and the year progress.
@@ -927,24 +914,10 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     g.fillStyle = theme.ink;
     g.globalAlpha = 0.82;
     g.fillText(info.day, PAD_X, rowY, contentW);
-    const dayW = g.measureText(info.day).width;
     g.textAlign = "right";
     g.globalAlpha = 1;
     g.fillStyle = theme.accent;
     g.fillText(info.pct, PAD_X + contentW, rowY);
-    const pctW = g.measureText(info.pct).width;
-    const barLeft = PAD_X + dayW + 24;
-    const barRight = PAD_X + contentW - pctW - 24;
-    const barH = 10;
-    if (barRight - barLeft > 40) {
-      const barW = barRight - barLeft;
-      g.globalAlpha = 0.24;
-      g.fillStyle = theme.ink;
-      fillRoundRect(g, barLeft, rowY - barH / 2, barW, barH, barH / 2);
-      g.globalAlpha = 1;
-      g.fillStyle = theme.accent;
-      fillRoundRect(g, barLeft, rowY - barH / 2, Math.max(barH, barW * info.ratio), barH, barH / 2);
-    }
     g.globalAlpha = 1;
   }
 

@@ -2,6 +2,12 @@
 
 Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2027-01-02
+
+### 01:28 ET
+
+- Remove the year progress bar from the post header. The header keeps the day text on the left and the percent on the right. Bump the saved copy to `storyline-v39` and update the README.
+
 ## 2027-01-01
 
 ### 23:58 ET
