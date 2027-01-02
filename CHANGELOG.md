@@ -4,6 +4,10 @@ Notable changes to frame.jao.life. Dates and times are Eastern Time (Augusta, Ge
 
 ## 2027-01-02
 
+### 01:56 ET
+
+- Take the username out of the post header. The header row keeps the date, the day and the percent. Add back the Footer field and the per-icon handles: tick Use a different handle for an icon to show a handle field for each selected icon, and an empty field uses the footer. Old drafts and My look keep their per-icon handles again. Add more icons: Cash App, Venmo, PayPal, Zelle, Ko-fi, Patreon, Substack, Spotify, Pinterest, Reddit, Discord, Telegram, WhatsApp and Email. Restore the `.handle-fields` style, bump the saved copy to `storyline-v42` and update the README.
+
 ### 01:43 ET
 
 - Load the script as `storyline.js?v=41` and fetch it with `no-cache` in the service worker, so a phone shows the new script right after a deploy instead of the old copy the browser kept. Bump the saved copy to `storyline-v41` and update the README.

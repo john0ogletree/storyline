@@ -21,9 +21,12 @@
   // Text under this size on the 1080-wide canvas shows under 12 px on a
   // 390 px wide phone, so it is hard to read in the image.
   const READABLE_SIZE = 34;
+  // The footer wraps onto more lines, up to this many, at a readable size.
+  // With more usernames it uses a smaller size, then wraps as needed, so no
+  // username is squeezed.
+  const FOOTER_MAX_LINES = 5;
   // The post header sits at the top of the 4:5 safe zone, above the small
-  // label and the words: the date, the username and the year progress, all in
-  // one row.
+  // label and the words: the date and the year progress, all in one row.
   const HEADER_H = 48;
   const HEADER_GAP = 28;
   // Picture box limits as a share of the space between the top of the words
@@ -94,11 +97,25 @@
     youtube: "YouTube",
     snapchat: "Snapchat",
     linkedin: "LinkedIn",
-    website: "Website"
+    website: "Website",
+    cashapp: "Cash App",
+    venmo: "Venmo",
+    paypal: "PayPal",
+    zelle: "Zelle",
+    kofi: "Ko-fi",
+    patreon: "Patreon",
+    substack: "Substack",
+    spotify: "Spotify",
+    pinterest: "Pinterest",
+    reddit: "Reddit",
+    discord: "Discord",
+    telegram: "Telegram",
+    whatsapp: "WhatsApp",
+    gmail: "Email"
   };
 
   // Keep the order of the earlier icons so saved drafts draw the same way.
-  const PLATFORM_ORDER = ["instagram", "tiktok", "x", "threads", "facebook", "bluesky", "github", "twitch", "youtube", "snapchat", "linkedin", "website"];
+  const PLATFORM_ORDER = ["instagram", "tiktok", "x", "threads", "facebook", "bluesky", "github", "twitch", "youtube", "snapchat", "linkedin", "website", "cashapp", "venmo", "paypal", "zelle", "kofi", "patreon", "substack", "spotify", "pinterest", "reddit", "discord", "telegram", "whatsapp", "gmail"];
 
   // Starter cards. Each one sets words and a full look in one tap.
   const TEMPLATES = {
@@ -109,6 +126,8 @@
       highlight: "live",
       footer: "@yourhandle",
       platforms: ["instagram", "tiktok"],
+      useHandles: false,
+      handles: {},
       theme: "night",
       font: "sans",
       bold: true,
@@ -122,6 +141,8 @@
       highlight: "",
       footer: "@yourhandle",
       platforms: ["instagram"],
+      useHandles: false,
+      handles: {},
       theme: "paper",
       font: "serif",
       bold: true,
@@ -135,6 +156,8 @@
       highlight: "shipped",
       footer: "@yourhandle",
       platforms: ["instagram", "tiktok"],
+      useHandles: false,
+      handles: {},
       theme: "moss",
       font: "sans",
       bold: true,
@@ -148,6 +171,8 @@
       highlight: "",
       footer: "@yourhandle",
       platforms: ["instagram", "threads"],
+      useHandles: false,
+      handles: {},
       theme: "sun",
       font: "sans",
       bold: true,
@@ -161,6 +186,8 @@
       highlight: "New video",
       footer: "@yourhandle",
       platforms: ["youtube", "instagram"],
+      useHandles: false,
+      handles: {},
       theme: "plum",
       font: "sans",
       bold: true,
@@ -177,6 +204,8 @@
     highlight: "",
     footer: "",
     platforms: [],
+    useHandles: false,
+    handles: {},
     theme: "night",
     font: "sans",
     bold: true,
@@ -240,6 +269,8 @@
   const statusEl = document.getElementById("status");
   const platformName = document.getElementById("platformName");
   const platformsEl = document.getElementById("platforms");
+  const handleToggle = document.getElementById("handlesToggle");
+  const handleFields = document.getElementById("handleFields");
   const gridToggle = document.getElementById("gridToggle");
   const zoomToggle = document.getElementById("zoomToggle");
   const gridOverlay = document.getElementById("gridOverlay");
@@ -247,6 +278,7 @@
   const starterOverlay = document.getElementById("starterOverlay");
   const tabsEl = document.querySelector(".editor-tabs");
   const shelfChips = document.getElementById("shelfChips");
+  const handleInputs = {};
 
   // Each platform button holds the vector path that the canvas draws.
   const ICONS = {};
@@ -277,20 +309,11 @@
     let platforms = [];
     if (Array.isArray(raw.platforms)) platforms = PLATFORM_ORDER.filter((key) => raw.platforms.includes(key));
     else if (typeof raw.platform === "string" && PLATFORM_ORDER.includes(raw.platform)) platforms = [raw.platform];
-    let username = typeof raw.footer === "string" ? raw.footer : "";
-    // An older draft may have per-icon handles and no username. Use the first
-    // handle it has, so the one username field still fills in.
-    if (!username.trim() && raw.handles && typeof raw.handles === "object") {
-      for (const key of PLATFORM_ORDER) {
-        if (typeof raw.handles[key] === "string" && raw.handles[key].trim()) {
-          username = raw.handles[key];
-          break;
-        }
-      }
-    }
     const look = {
-      footer: username,
+      footer: typeof raw.footer === "string" ? raw.footer : "",
       platforms: platforms,
+      useHandles: !!raw.useHandles,
+      handles: {},
       theme: THEMES[raw.theme] ? raw.theme : "night",
       font: FONTS[raw.font] ? raw.font : "sans",
       bold: typeof raw.bold === "boolean" ? raw.bold : true,
@@ -302,6 +325,11 @@
       watermarkSize: WATERMARK_WIDTHS[raw.watermarkSize] ? raw.watermarkSize : "medium",
       watermarkOpacity: typeof raw.watermarkOpacity === "number" && raw.watermarkOpacity >= 0.1 && raw.watermarkOpacity <= 1 ? raw.watermarkOpacity : 0.8
     };
+    if (raw.handles && typeof raw.handles === "object") {
+      for (const key of PLATFORM_ORDER) {
+        if (typeof raw.handles[key] === "string") look.handles[key] = raw.handles[key];
+      }
+    }
     return look;
   }
 
@@ -309,6 +337,8 @@
     return {
       footer: state.footer,
       platforms: state.platforms.slice(),
+      useHandles: state.useHandles,
+      handles: { ...state.handles },
       theme: state.theme,
       font: state.font,
       bold: state.bold,
@@ -515,6 +545,33 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   watermarkControl.append(watermarkHead, watermarkRow, watermarkOptions, watermarkOpacityField, watermarkInput, watermarkHint);
   if (keepRow) keepRow.before(watermarkControl);
 
+  // One optional username field for each platform. It shows for the selected
+  // icons when the Use a different handle for an icon box is on.
+  for (const key of PLATFORM_ORDER) {
+    const field = document.createElement("div");
+    field.className = "field";
+    field.hidden = true;
+    const label = document.createElement("label");
+    label.className = "field-label";
+    label.htmlFor = "handle-" + key;
+    label.textContent = PLATFORMS[key] + " handle";
+    const input = document.createElement("input");
+    input.id = "handle-" + key;
+    input.type = "text";
+    input.className = "field-input";
+    input.placeholder = "Same as footer";
+    input.autocomplete = "off";
+    input.value = state.handles[key] || "";
+    input.setAttribute("aria-describedby", "handlesHint");
+    input.addEventListener("input", () => {
+      state.handles[key] = input.value;
+      refresh();
+    });
+    field.append(label, input);
+    handleFields.append(field);
+    handleInputs[key] = { field, input };
+  }
+
   function saveDraft() {
     try {
       // Keep the settings, footer and icons, but never the post words.
@@ -644,12 +701,20 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     return PLATFORM_ORDER.filter((key) => state.platforms.includes(key) && ICONS[key]);
   }
 
-  // The footer has one group: the selected icons and the one username.
+  // Footer groups. Icons without their own username share the footer text;
+  // each icon with its own username becomes its own icon and username pair.
   function footerGroups() {
     const text = state.footer.replace(/\s+/g, " ").trim();
-    const icons = activePlatforms();
-    if (!icons.length && !text) return [];
-    return [{ icons: icons, text: text }];
+    const shared = [];
+    const own = [];
+    for (const key of activePlatforms()) {
+      const name = state.useHandles ? (state.handles[key] || "").replace(/\s+/g, " ").trim() : "";
+      if (name) own.push({ icons: [key], text: name });
+      else shared.push(key);
+    }
+    const groups = [];
+    if (shared.length || text) groups.push({ icons: shared, text: text });
+    return groups.concat(own);
   }
 
   function measureFooterGroup(g, group, size, stack) {
@@ -691,14 +756,39 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
 
   function layoutFooter(g, groups, stack) {
     const maxWidth = STORY_W - PAD_X * 2;
-    let size = 38;
-    let m = measureFooterGroup(g, groups[0], size, stack);
-    while (size > 22 && m.total > maxWidth) {
-      size -= 2;
-      m = measureFooterGroup(g, groups[0], size, stack);
+    if (groups.length === 1) {
+      let size = 38;
+      let m = measureFooterGroup(g, groups[0], size, stack);
+      while (size > 22 && m.total > maxWidth) {
+        size -= 2;
+        m = measureFooterGroup(g, groups[0], size, stack);
+      }
+      const lines = packFooterGroups(g, groups, size, stack, maxWidth, 0).lines;
+      return { size: size, gap: 0, lineStep: 0, lines: lines };
     }
-    const lines = packFooterGroups(g, groups, size, stack, maxWidth, 0).lines;
-    return { size: size, gap: 0, lineStep: 0, lines: lines };
+    // Use the largest size that shows every username whole and fits in
+    // FOOTER_MAX_LINES lines. If more usernames need more lines, use the
+    // readable size with the fewest lines, so nobody is squeezed. Squeeze the
+    // text only when one group is too wide at 24 px.
+    let fit = null;
+    let cleanFallback = null;
+    let last = null;
+    for (let size = 38; size >= 24; size -= 2) {
+      const gap = Math.round(size * 0.8);
+      const packed = packFooterGroups(g, groups, size, stack, maxWidth, gap);
+      last = { size: size, gap: gap, lines: packed.lines };
+      if (!packed.clean) continue;
+      if (!cleanFallback || packed.lines.length < cleanFallback.lines.length) {
+        cleanFallback = { size: size, gap: gap, lines: packed.lines };
+      }
+      if (packed.lines.length <= FOOTER_MAX_LINES) {
+        fit = { size: size, gap: gap, lines: packed.lines };
+        break;
+      }
+    }
+    const chosen = fit || cleanFallback || last;
+    chosen.lineStep = Math.round(chosen.size * 1.3);
+    return chosen;
   }
 
   function drawFooter(g, layout, theme, stack) {
@@ -882,14 +972,13 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     const pct = Math.max(0, Math.min(100, ((now - start) / (next - start)) * 100));
     return {
       date: now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }).toUpperCase(),
-      user: displayHandle(),
       day: "Day " + dayOfYear + " of " + daysInYear,
       pct: (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + "%"
     };
   }
 
-  // One row across the safe zone: the date and the username on the left, the
-  // day and the percent on the right. The row shrinks to fit the width.
+  // One row across the safe zone: the date on the left, the day and the
+  // percent on the right. The row shrinks to fit the width.
   function drawPostHeader(g, theme, stack, top) {
     const info = postHeaderInfo();
     const contentW = STORY_W - PAD_X * 2;
@@ -897,22 +986,19 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     g.textBaseline = "middle";
     g.textAlign = "left";
 
-    function measure(scale, userSize) {
+    function measure(scale) {
       const dateSize = Math.round(26 * scale);
       const metaSize = Math.round(24 * scale);
       const gap = Math.round(18 * scale);
-      const user = userSize || Math.round(34 * scale);
       g.font = fontString(700, dateSize, stack);
       const dateW = g.measureText(info.date).width;
-      g.font = fontString(800, user, stack);
-      const userW = g.measureText(info.user).width;
       g.font = fontString(600, metaSize, stack);
       const dayW = g.measureText(info.day).width;
       const pctW = g.measureText(info.pct).width;
       return {
-        dateSize: dateSize, userSize: user, metaSize: metaSize, gap: gap,
-        dateW: dateW, userW: userW, dayW: dayW, pctW: pctW,
-        total: dateW + userW + dayW + pctW + gap * 3
+        dateSize: dateSize, metaSize: metaSize, gap: gap,
+        dateW: dateW, dayW: dayW, pctW: pctW,
+        total: dateW + dayW + pctW + gap * 2
       };
     }
 
@@ -922,17 +1008,10 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       scale -= 0.04;
       m = measure(scale);
     }
-    while (m.total > contentW && m.userSize > 16) {
-      m = measure(scale, m.userSize - 2);
-    }
 
     g.font = fontString(700, m.dateSize, stack);
     g.fillStyle = theme.accent;
     g.fillText(info.date, PAD_X, y);
-    g.font = fontString(800, m.userSize, stack);
-    g.fillStyle = theme.ink;
-    const userMax = Math.max(0, contentW - m.dateW - m.gap * 3 - m.dayW - m.pctW);
-    g.fillText(info.user, PAD_X + m.dateW + m.gap, y, userMax);
 
     g.textAlign = "right";
     g.font = fontString(600, m.metaSize, stack);
@@ -1194,6 +1273,14 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     chooseWatermarkBtn.textContent = watermark ? "Change watermark" : "Add watermark";
     watermarkOpacityValue.textContent = Math.round(state.watermarkOpacity * 100) + "%";
 
+    const selected = activePlatforms();
+    handleToggle.checked = state.useHandles;
+    const showHandles = state.useHandles && selected.length > 0;
+    handleFields.hidden = !showHandles;
+    for (const key of PLATFORM_ORDER) {
+      handleInputs[key].field.hidden = !(showHandles && selected.includes(key));
+    }
+
     const hasText = state.text.trim().length > 0;
     shareBtn.disabled = !hasText;
     storyBtn.disabled = !hasText;
@@ -1205,7 +1292,16 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
   }
 
   function displayHandle() {
-    const value = state.footer.replace(/\s+/g, " ").trim();
+    let value = state.footer.replace(/\s+/g, " ").trim();
+    if (!value && state.useHandles) {
+      for (const key of activePlatforms()) {
+        const own = (state.handles[key] || "").replace(/\s+/g, " ").trim();
+        if (own) {
+          value = own;
+          break;
+        }
+      }
+    }
     if (!value) return "@yourhandle";
     return value.charAt(0) === "@" ? value : "@" + value.replace(/\s+/g, "");
   }
@@ -1219,8 +1315,8 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     useLookBtn.disabled = !savedLook;
     saveLookBtn.textContent = savedLook ? "Update my look" : "Save my look";
     lookNote.textContent = savedLook
-      ? "My look is saved on this device: theme, type, backdrop, username and icons."
-      : "Save your theme, type, backdrop, username and icons for next time.";
+      ? "My look is saved on this device: theme, type, backdrop, footer and handles."
+      : "Save your theme, type, backdrop, footer and handles for next time.";
   }
 
   function syncInputs() {
@@ -1229,12 +1325,15 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
     highlightInput.value = state.highlight;
     footerInput.value = state.footer;
     watermarkOpacityInput.value = String(Math.round(state.watermarkOpacity * 100));
+    for (const key of PLATFORM_ORDER) handleInputs[key].input.value = state.handles[key] || "";
   }
 
   function applyLook(look) {
     if (!look) return;
     state.footer = look.footer;
     state.platforms = look.platforms.slice();
+    state.useHandles = look.useHandles;
+    state.handles = { ...look.handles };
     state.theme = look.theme;
     state.font = look.font;
     state.bold = look.bold;
@@ -1794,6 +1893,11 @@ watermarkHint.textContent = "The mark draws on the background, behind the words,
       return;
     }
     state[btn.dataset.set] = value === "true" ? true : value === "false" ? false : value;
+    refresh();
+  });
+
+  handleToggle.addEventListener("change", () => {
+    state.useHandles = handleToggle.checked;
     refresh();
   });
 
